@@ -1,4 +1,4 @@
-TRADUCTEUR PV - FR <> NL - version test 0.12
+TRADUCTEUR PV - FR <> NL - version test 0.13
 ===========================================
 
 Traduction automatique, 100 % locale, du français vers le néerlandais et du néerlandais
@@ -18,13 +18,16 @@ Elle ne remplace pas une traduction par un traducteur juré : toute pièce de pr
 officielle à joindre au dossier ou à communiquer à une partie doit toujours être traduite
 par un traducteur juré. Chaque document traduit porte une mention en ce sens.
 
-1. MISE EN PLACE (une seule fois)
----------------------------------
-Les modèles de traduction (2 x ~300 Mo) s'ajoutent une fois, sur un PC qui a accès à
-Internet (par ex. un PC personnel) :
+1. MISE EN PLACE
+---------------
+Paquet complet (https://signor.be/traducteur-pv/) : les modèles de traduction sont déjà
+inclus. Décompresser le zip et lancer « Traducteur PV.bat ». Rien d'autre à faire.
+
+Paquet sans modèles : les modèles s'ajoutent une fois, sur un PC qui a accès à Internet :
 a) Décompresser le zip dans un dossier.
 b) Double-cliquer sur « Installer les modeles.bat » (rien n'est installé sur le PC, tout est
-   écrit dans le dossier).
+   écrit dans le dossier). Source : signor.be (fichiers vérifiés par empreinte SHA-256),
+   sinon les serveurs de l'Université d'Helsinki.
 c) Copier ensuite le dossier COMPLET (clé USB, partage réseau) sur les PC du parquet :
    il fonctionne directement, sans Internet.
 

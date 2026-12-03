@@ -5,8 +5,11 @@ Fonctionne depuis Linux ou Windows, avec Python >= 3.10 et un accès Internet :
 
 Le paquet contient : Python 3.12 autonome (python-build-standalone), les bibliothèques
 compilées pour Windows x64, les DLL d'exécution Microsoft, l'application, les modèles
-d'OCR (Tesseract tessdata_fast FR/NL + OnnxTR). Les modèles de traduction Opus-MT ne sont
-PAS inclus : l'utilisateur les installe avec « Installer les modeles.bat ».
+d'OCR (Tesseract tessdata_fast FR/NL + OnnxTR).
+
+Modèles de traduction : inclus si modeles/fr-nl et modeles/nl-fr sont installés dans le
+dépôt (paquet « complet », zip -> TraducteurPV-complet.zip pour signor.be) ; sinon
+l'utilisateur les installe avec « Installer les modeles.bat ».
 """
 
 import glob
@@ -117,6 +120,7 @@ def main():
                     ignore=shutil.ignore_patterns("__pycache__"))
     for bat in glob.glob(os.path.join(ROOT, "*.bat")):
         shutil.copy(bat, OUT)
+    shutil.copytree(os.path.join(ROOT, "outils"), os.path.join(OUT, "outils"))
     with open(os.path.join(ROOT, "LISEZMOI.txt"), encoding="utf-8") as f:
         txt = f.read().replace("\r\n", "\n")
     with open(os.path.join(OUT, "LISEZMOI.txt"), "w", encoding="utf-8", newline="\r\n") as f:
@@ -137,13 +141,20 @@ def main():
     for url in ONNX_MODELS:
         shutil.copy(fetch(url, os.path.join(CACHE, url.rsplit("/", 1)[-1])), od)
 
+    # 5b. Modèles de traduction déjà installés (paquet complet)
+    complet = all(os.path.exists(os.path.join(ROOT, "modeles", p, "model.bin")) for p in ("fr-nl", "nl-fr"))
+    if complet:
+        for p in ("fr-nl", "nl-fr"):
+            shutil.copytree(os.path.join(ROOT, "modeles", p), os.path.join(OUT, "modeles", p))
+        print("modèles de traduction inclus (paquet complet)")
+
     # 6. Pré-compilation (si l'interpréteur de construction est un Python 3.12)
     if sys.version_info[:2] == (3, 12):
         run([sys.executable, "-m", "compileall", "-q", "--invalidation-mode", "unchecked-hash",
              os.path.join(py, "Lib"), os.path.join(OUT, "app")])
 
     # 7. Zip
-    zip_path = os.path.join(DIST, f"TraducteurPV-{VERSION}.zip")
+    zip_path = os.path.join(DIST, "TraducteurPV-complet.zip" if complet else f"TraducteurPV-{VERSION}.zip")
     if os.path.exists(zip_path):
         os.remove(zip_path)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:

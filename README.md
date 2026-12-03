@@ -8,12 +8,12 @@ administrateur, aucun document ne quitte le PC.
 Conception : **Anthony Signor**.
 
 <p align="center">
-  <a href="https://github.com/signoranthony-cpu/traducteur-pv/releases/latest">
-    <img src="https://img.shields.io/badge/T%C3%89L%C3%89CHARGER-la%20derni%C3%A8re%20version%20(Windows%2C%20zip)-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger la dernière version" height="48">
+  <a href="https://signor.be/traducteur-pv/">
+    <img src="https://img.shields.io/badge/T%C3%89L%C3%89CHARGER-la%20derni%C3%A8re%20version%20(Windows%2C%20mod%C3%A8les%20inclus)-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger la dernière version" height="48">
   </a>
 </p>
 
-<p align="center"><sub>Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation.</sub></p>
+<p align="center"><sub>Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation, aucun modèle à télécharger.</sub></p>
 
 > ⚠️ **Traduction automatique destinée à la compréhension d'un document, sans valeur officielle.**
 > Elle ne remplace pas une traduction par un traducteur juré. **Toute pièce de procédure
@@ -40,11 +40,13 @@ Concrètement :
 - **Traitement 100 % local.** Lecture du PDF/Word, reconnaissance de texte (OCR) et
   traduction s'exécutent sur le processeur du PC. Aucun service distant, aucune API, aucun
   compte, aucune télémétrie (les bibliothèques d'OCR sont forcées en mode hors ligne).
-- **Une seule étape réseau, sans aucun document** : `Installer les modeles.bat` télécharge
-  une fois les modèles de traduction publics (Université d'Helsinki). Elle peut être faite
-  sur un autre PC ; le dossier complet est ensuite copié sur les postes de travail, qui
-  n'ont plus jamais besoin d'Internet. Dans le code, seul `app/pvtrad/models.py` contient
-  un accès réseau ; il n'est appelé que par cette installation.
+- **Modèles fournis avec le programme.** Le paquet complet (bouton ci-dessus) contient déjà
+  les modèles de traduction : le poste de travail n'a jamais besoin d'Internet. Le paquet
+  sans modèles peut les récupérer une fois avec `Installer les modeles.bat` (miroir
+  signor.be, fichiers contrôlés par empreinte SHA-256, ou serveurs de l'Université
+  d'Helsinki) : ce téléchargement va dans un seul sens et **ne transmet aucun document**.
+  Dans le code, seul `app/pvtrad/models.py` contient un accès réseau ; il n'est appelé que
+  par cette installation.
 - **Rien n'est installé ni écrit ailleurs.** L'outil est un dossier portable : pas
   d'installation, pas de registre Windows, pas de service en arrière-plan. Les fichiers
   produits (document traduit, rapport, version bilingue) sont écrits **à côté du document
@@ -145,10 +147,12 @@ traduction reprend la mise en forme du paragraphe d'origine.
 
 ## Utilisation (utilisateur final)
 
-1. Décompresser le zip de la version (onglet *Releases* ou `scripts/build_windows.py`).
-2. **Une seule fois**, sur un PC avec Internet : `Installer les modeles.bat`
-   (télécharge et convertit les modèles Opus-MT FR→NL et NL→FR, ~2 × 300 Mo).
-3. Copier le dossier complet sur les PC de travail, puis lancer `Traducteur PV.bat`.
+1. Télécharger le paquet complet sur [signor.be/traducteur-pv](https://signor.be/traducteur-pv/)
+   et le décompresser (sur le PC de travail, une clé USB ou un partage réseau).
+2. Lancer `Traducteur PV.bat`. C'est tout.
+
+Paquet sans modèles (construit avec `scripts/build_windows.py`) : lancer une fois
+`Installer les modeles.bat` sur un PC avec Internet, puis copier le dossier complet.
 
 Détails : [`LISEZMOI.txt`](LISEZMOI.txt).
 
@@ -162,11 +166,15 @@ app/pvtrad/        code de l'application
   ocr.py           OCR hybride Tesseract + OnnxTR
   engine.py        traduction : Opus-MT, mémoire, protections, glossaire
   textutils.py     langue, découpage en phrases, contrôles qualité
-  models.py        installation/conversion des modèles Opus-MT
+  models.py        installation des modèles (miroir signor.be vérifié par SHA-256, ou
+                   conversion des modèles d'origine), export pour le miroir
+  modeles_signor.json  empreintes SHA-256 des modèles publiés sur signor.be
   cli.py           ligne de commande
 app/glossaires/    mémoire de traduction, corrections, noms protégés (éditables)
 modeles/           emplacement des modèles (non versionnés)
 scripts/           construction du paquet Windows portable
+outils/            export des modèles installés pour le miroir signor.be
+site/              page de téléchargement signor.be/traducteur-pv (voir site/LISEZMOI-serveur.md)
 tests/             PV fictifs et tests sans modèle (traduction simulée)
 *.bat              lanceurs Windows
 ```

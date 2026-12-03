@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traducteur PV — FR ⇄ NL, 100 % local</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e6eb; --green:#1f8a4c; --green-d:#176b3b; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 40px; }
+  h1 { font-size:2rem; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 36px; font-size:1.08rem; }
+  .dl { display:block; text-align:center; background:var(--green); color:#fff; text-decoration:none;
+        font-size:1.35rem; font-weight:600; padding:22px 24px; border-radius:12px;
+        box-shadow:0 6px 18px rgba(31,138,76,.25); transition:background .15s; }
+  .dl:hover { background:var(--green-d); }
+  .dl small { display:block; font-weight:400; font-size:.92rem; opacity:.9; margin-top:4px; }
+  .how { text-align:center; color:var(--muted); margin:14px 0 40px; font-size:.95rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 26px; margin-bottom:18px; }
+  .card h2 { font-size:1.05rem; margin:0 0 10px; }
+  .card ul { margin:0; padding-left:20px; }
+  .card li { margin:4px 0; }
+  .warn { border-left:4px solid #c98a00; }
+  footer { color:var(--muted); font-size:.88rem; text-align:center; margin-top:34px; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Traducteur PV</h1>
+  <p class="sub">Traduction automatique français ⇄ néerlandais de PV et pièces de procédure (PDF, Word),
+    mise en page conservée — <strong>entièrement sur le PC, sans Internet</strong>.</p>
+
+  <a class="dl" href="TraducteurPV-complet.zip" download>
+    Télécharger la dernière version
+    <small>Windows · zip portable, modèles de traduction inclus · version <span id="v">0.13</span></small>
+  </a>
+  <p class="how">Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation, aucun droit administrateur.</p>
+
+  <div class="card">
+    <h2>Confidentialité</h2>
+    <ul>
+      <li>Les documents sont lus, reconnus (OCR) et traduits <b>sur le poste de travail</b> : rien n'est envoyé à un service en ligne.</li>
+      <li>Aucun tiers, aucun sous-traitant, aucune télémétrie : pas de communication couverte par le secret de l'information ou de l'instruction, pas de transfert de données au sens du RGPD.</li>
+      <li>Les traductions sont écrites à côté du document d'origine.</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <h2>Avertissement</h2>
+    Traduction automatique destinée à la compréhension, sans valeur officielle. Toute pièce de procédure
+    officielle à joindre au dossier ou à communiquer à une partie doit être traduite par un traducteur juré.
+  </div>
+
+  <footer>
+    Conception : Anthony Signor ·
+    <a href="https://github.com/signoranthony-cpu/traducteur-pv">code source et documentation</a> ·
+    moteur de traduction Opus-MT (Université d'Helsinki, CC-BY 4.0)
+  </footer>
+</main>
+</body>
+</html>

@@ -1,5 +1,14 @@
 # Historique
 
+## 0.13
+- Paquet complet avec modèles, téléchargeable sur signor.be/traducteur-pv.
+- Installation des modèles : miroir signor.be (modèles déjà convertis, vérifiés par empreinte
+  SHA-256) avant les serveurs d'Helsinki ; archive convertie acceptée aussi en dépôt manuel.
+- Export des modèles installés pour le miroir (outils/).
+- Mention « Conception : Anthony Signor » ; avertissement sur la traduction jurée obligatoire
+  pour les pièces officielles.
+- OCR forcé hors ligne (aucune télémétrie, aucun téléchargement).
+
 ## 0.12
 - Détection des colonnes (documents bilingues NL | FR, texte justifié « mot par mot ») :
   paragraphes reconstitués par colonne ; colonne déjà dans la langue cible laissée intacte.
