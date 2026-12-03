@@ -1,5 +1,13 @@
 # Historique
 
+## 0.17
+- Archives .zip : tous les PDF et .docx contenus (sous-dossiers, zip imbriqués) sont
+  traduits ; résultats rassemblés dans « NOM_traductions.zip » avec la même arborescence.
+  Noms de fichiers accentués des zip de l'Explorateur Windows correctement lus ; chemins
+  dangereux et archives protégées par mot de passe refusés ; dossier temporaire effacé à la fin.
+- Glisser-déposer de fichiers, dossiers et zip dans la fenêtre (extension tkdnd).
+- Ligne de commande et « Traduire (glisser les PDF ici).bat » : zip acceptés.
+
 ## 0.16
 - Adjectifs de nationalité et de langue (« Belgische », « Franse », « Nederlandse ») traduits :
   ils ne sont plus pris pour des noms propres.

@@ -73,6 +73,32 @@ def test_documents():
             print(f"  {name}: {r.units} paragraphes")
 
 
+def test_zip():
+    """Archive avec sous-dossier, zip imbriqué, chemin dangereux et fichiers ignorés."""
+    import tempfile, zipfile
+    from pvtrad.archive import translate_zip
+    from pvtrad.pdfproc import translate_pdf
+    data = os.path.join(HERE, "data")
+    tmp = tempfile.mkdtemp()
+    inner = os.path.join(tmp, "inner.zip")
+    with zipfile.ZipFile(inner, "w") as z:
+        z.write(os.path.join(data, "PV_test_NL.pdf"), "b/PV_test_NL.pdf")
+    src = os.path.join(tmp, "lot.zip")
+    with zipfile.ZipFile(src, "w") as z:
+        z.write(os.path.join(data, "PV_test_FR.pdf"), "dossier é/PV_test_FR.pdf")
+        z.write(inner, "annexes.zip")
+        z.writestr("../hors.pdf", "x")
+        z.writestr("__MACOSX/._x.pdf", "x")
+        z.writestr("lisez.txt", "x")
+    tr = lambda pair: SegmentTranslator(pair, mock=True)  # noqa: E731
+    out_zip, results = translate_zip(src, os.path.join(tmp, "out"),
+                                     lambda f, o, p: translate_pdf(f, o, tr, progress=p))
+    names = zipfile.ZipFile(out_zip).namelist()
+    assert len(results) == 2 and not any(isinstance(r, Exception) for _, r in results), results
+    assert "dossier é/PV_test_FR_NL.pdf" in names and "annexes/b/PV_test_NL_FR.pdf" in names, names
+    assert not any("hors" in n for n in names)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -75,6 +75,10 @@ produits).
   (plus précis) quand la lecture est médiocre. Réutilise la couche OCR existante d'un PDF
   « océrisé ». Pages blanches, photos et textes tournés laissés intacts.
 - **Documents Word (.docx)** : corps, tableaux, en-têtes/pieds de page, zones de texte.
+- **Archives .zip** : tous les PDF et .docx d'une archive (sous-dossiers, zip imbriqués) ;
+  résultats rassemblés dans `NOM_traductions.zip` avec la même arborescence. Décompression
+  dans un dossier temporaire local, effacé à la fin du traitement.
+- **Glisser-déposer** : fichiers, dossiers et zip déposés depuis l'Explorateur dans la fenêtre.
 - **Onglet « Texte »** : traduction de texte libre (copier-coller), comme un traducteur en ligne.
 - **Dossiers mixtes / documents bilingues** : les pages, colonnes et passages déjà dans la
   langue cible sont laissés tels quels.
@@ -169,6 +173,7 @@ app/pvtrad/        code de l'application
   models.py        installation des modèles (miroir signor.be vérifié par SHA-256, ou
                    conversion des modèles d'origine), export pour le miroir
   modeles_signor.json  empreintes SHA-256 des modèles publiés sur signor.be
+  archive.py       archives .zip
   cli.py           ligne de commande
 app/glossaires/    mémoire de traduction, corrections, noms protégés (éditables)
 modeles/           emplacement des modèles (non versionnés)
@@ -206,6 +211,7 @@ Conception et développement : **Anthony Signor**.
 - Python (PSF), CTranslate2 (MIT), SentencePiece (Apache-2.0), python-docx (MIT), lxml (BSD),
   Tesseract (Apache-2.0) / tesserocr (MIT) / tessdata_fast (Apache-2.0), OnnxTR / docTR
   (Apache-2.0), ONNX Runtime (MIT), OpenCV (Apache-2.0).
+- tkinterdnd2 (MIT) / tkdnd (BSD) : glisser-déposer.
 - Modèles Opus-MT / Tatoeba-MT : CC-BY 4.0 (Helsinki-NLP).
 - Listes de mots `app/pvtrad/lexique/` : extraites de [wordfreq](https://github.com/rspeer/wordfreq),
   CC-BY-SA 4.0.

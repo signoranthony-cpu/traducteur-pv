@@ -42,6 +42,8 @@ PACKAGES = [
     "httpx2==2.17.0", "httpcore2==2.17.0", "h11==0.16.0", "idna==3.20", "truststore==0.10.5",
     "filelock==4.3.2", "tqdm==4.70.1", "six==1.17.0", "anyascii==0.3.3", "defusedxml==0.7.1",
     "flatbuffers==25.12.19", "protobuf==7.36.2", "packaging==26.4",
+    # glisser-déposer dans la fenêtre (extension Tcl tkdnd, binaires inclus)
+    "tkinterdnd2==0.7.0",
 ]
 SDIST_ONLY = ["langdetect==1.0.9"]          # pur Python, construit localement en wheel
 MSVC_RUNTIME = "msvc-runtime==14.51.36231"   # msvcp140.dll & co (exigé par ctranslate2)
@@ -108,6 +110,10 @@ def main():
                     shutil.copyfileobj(src, dst)
 
     # 4. Allègement
+    dnd = os.path.join(sp, "tkinterdnd2", "tkdnd")
+    for d in os.listdir(dnd):
+        if d != "win-x64":
+            shutil.rmtree(os.path.join(dnd, d), ignore_errors=True)
     for d in ("pymupdf/layout", "pymupdf/mupdf-devel", "pymupdf4llm", "bin"):
         shutil.rmtree(os.path.join(sp, d), ignore_errors=True)
     for f in glob.glob(os.path.join(sp, "cv2", "opencv_videoio_ffmpeg*.dll")):

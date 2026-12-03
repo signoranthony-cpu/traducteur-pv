@@ -1,4 +1,4 @@
-"""Ligne de commande : python -m pvtrad.cli fichier.pdf|fichier.docx [--sens fr-nl|nl-fr|auto] [--sortie DOSSIER]"""
+"""Ligne de commande : python -m pvtrad.cli fichier.pdf|fichier.docx|archive.zip [--sens fr-nl|nl-fr|auto] [--sortie DOSSIER]"""
 
 import argparse
 import os
@@ -29,24 +29,38 @@ def main(argv=None):
             cache[pair] = SegmentTranslator(pair, mock=a.simulation, beam_size=a.beam)
         return cache[pair]
 
+    prog = lambda f, m: print(f"  [{f:4.0%}] {m}", flush=True)  # noqa: E731
+
+    def one(path, out_dir, progress=prog):
+        if path.lower().endswith(".docx"):
+            from .docxproc import translate_docx
+            res = translate_docx(path, out_dir, make, direction=a.sens, highlight=a.surligner, progress=progress)
+            print(f"  {res.direction}: {res.paragraphs} paragraphes, {res.units} traduits, "
+                  f"{len(res.flagged)} à vérifier, {res.seconds:.1f} s")
+        else:
+            res = translate_pdf(path, out_dir, make, direction=a.sens, bilingual=a.bilingue,
+                                highlight=a.surligner, force_ocr=a.forcer_ocr, progress=progress)
+            print(f"  {res.direction}: {res.pages} p., {res.units} zones, "
+                  f"{len(res.flagged)} à vérifier, {res.seconds:.1f} s")
+        return res
+
     rc = 0
-    for pdf in a.pdf:
-        out_dir = a.sortie or os.path.join(os.path.dirname(os.path.abspath(pdf)), "traductions")
-        print(f"\n=== {pdf}")
+    for doc in a.pdf:
+        out_dir = a.sortie or os.path.join(os.path.dirname(os.path.abspath(doc)), "traductions")
+        print(f"\n=== {doc}")
         try:
-            prog = lambda f, m: print(f"  [{f:4.0%}] {m}", flush=True)  # noqa: E731
-            if pdf.lower().endswith(".docx"):
-                from .docxproc import translate_docx
-                res = translate_docx(pdf, out_dir, make, direction=a.sens, highlight=a.surligner, progress=prog)
-                print(f"  {res.direction}: {res.paragraphs} paragraphes, {res.units} traduits, "
-                      f"{len(res.flagged)} à vérifier, {res.seconds:.1f} s")
+            if doc.lower().endswith(".zip"):
+                from .archive import translate_zip
+                out_zip, results = translate_zip(doc, out_dir, one, progress=prog, log=print)
+                for name, r in results:
+                    if isinstance(r, Exception):
+                        rc = 1
+                        print(f"  ERREUR ({name}) :", r, file=sys.stderr)
+                if out_zip:
+                    print("  ->", out_zip)
             else:
-                res = translate_pdf(pdf, out_dir, make, direction=a.sens, bilingual=a.bilingue,
-                                    highlight=a.surligner, force_ocr=a.forcer_ocr, progress=prog)
-                print(f"  {res.direction}: {res.pages} p., {res.units} zones, "
-                      f"{len(res.flagged)} à vérifier, {res.seconds:.1f} s")
-            for o in res.outputs:
-                print("  ->", o)
+                for o in one(doc, out_dir).outputs:
+                    print("  ->", o)
         except Exception as e:  # noqa: BLE001
             rc = 1
             print("  ERREUR :", e, file=sys.stderr)

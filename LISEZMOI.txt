@@ -1,4 +1,4 @@
-TRADUCTEUR PV - FR <> NL - version test 0.16
+TRADUCTEUR PV - FR <> NL - version test 0.17
 ===========================================
 
 Traduction automatique, 100 % locale, du français vers le néerlandais et du néerlandais
@@ -41,10 +41,15 @@ Téléchargement manuel si nécessaire :
 
 2. UTILISATION
 --------------
-Double-cliquer sur « Traducteur PV.bat » (ou glisser des PDF / .docx sur ce fichier).
+Double-cliquer sur « Traducteur PV.bat » (ou glisser des PDF / .docx / .zip sur ce fichier).
 
-Onglet « Documents » : ajouter des PDF ou des .docx (ou un dossier), choisir le sens
+Onglet « Documents » : ajouter des PDF, des .docx, des archives .zip ou un dossier, avec les
+boutons ou en les faisant glisser depuis l'Explorateur dans la fenêtre ; choisir le sens
 (la détection automatique suffit en général), cliquer sur « Traduire ».
+Archive .zip : tous les PDF et .docx qu'elle contient (sous-dossiers et zip imbriqués
+compris) sont traduits ; les traductions et rapports sont rassemblés dans
+NOM_traductions.zip, avec la même arborescence. L'archive est décompressée dans un dossier
+temporaire du PC, effacé dès la fin du traitement.
 Résultats, par défaut dans un sous-dossier « traductions » à côté de chaque document :
     NOM_NL.pdf / NOM_NL.docx      le document traduit (ou _FR)
     NOM_NL_rapport.txt            résumé + liste des passages à vérifier

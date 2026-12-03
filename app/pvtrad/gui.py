@@ -12,7 +12,14 @@ from . import CREDIT, PAIRS, ROOT_DIR, __version__
 from . import models
 from .textutils import detect_lang
 
-DOC_TYPES = (".pdf", ".docx")
+DOC_TYPES = (".pdf", ".docx", ".zip")
+
+# Glisser-déposer : extension tkdnd (paquet tkinterdnd2, fourni avec le programme). En cas
+# d'absence ou d'échec de chargement, la fenêtre fonctionne normalement sans cette fonction.
+try:
+    from tkinterdnd2 import DND_FILES, TkinterDnD
+except Exception:  # noqa: BLE001
+    DND_FILES = TkinterDnD = None
 
 
 class App(tk.Tk):
@@ -29,6 +36,7 @@ class App(tk.Tk):
         self.last_out_dir = None
 
         self._build()
+        self._enable_drop()
         for f in files:
             self._add_file(f)
         self._refresh_models()
@@ -71,7 +79,7 @@ class App(tk.Tk):
         ttk.Label(self, text=f"Traducteur PV {__version__} - {CREDIT}", foreground="#777",
                   font=("Segoe UI", 8) if os.name == "nt" else None).pack(side="bottom", anchor="e", padx=10, pady=(0, 4))
 
-        nb = ttk.Notebook(self)
+        nb = self.nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True, padx=8, pady=6)
         self.tab_docs = ttk.Frame(nb)
         self.tab_text = ttk.Frame(nb)
@@ -82,7 +90,7 @@ class App(tk.Tk):
 
     def _build_docs(self, root):
         pad = dict(padx=8, pady=4)
-        files = ttk.LabelFrame(root, text="Documents à traduire (PDF ou Word .docx)")
+        files = ttk.LabelFrame(root, text="Documents à traduire (PDF, Word .docx, ou archive .zip)")
         files.pack(fill="both", expand=True, **pad)
         self.listbox = tk.Listbox(files, selectmode="extended", height=7)
         self.listbox.pack(side="left", fill="both", expand=True, padx=(6, 0), pady=6)
@@ -95,6 +103,8 @@ class App(tk.Tk):
         ttk.Button(btns, text="Ajouter un dossier...", command=self._browse_dir).pack(fill="x", pady=2)
         ttk.Button(btns, text="Retirer", command=self._remove).pack(fill="x", pady=2)
         ttk.Button(btns, text="Vider", command=lambda: self.listbox.delete(0, "end")).pack(fill="x", pady=2)
+        self.drop_hint = ttk.Label(root, text="", foreground="#777")
+        self.drop_hint.pack(anchor="w", padx=14)
 
         opts = ttk.LabelFrame(root, text="Options")
         opts.pack(fill="x", **pad)
@@ -227,6 +237,42 @@ class App(tk.Tk):
 
         threading.Thread(target=job, daemon=True).start()
 
+    # ------------------------------------------------------------- glisser-déposer
+    def _enable_drop(self):
+        """Fichiers, dossiers ou zip déposés sur la fenêtre -> ajoutés à la liste."""
+        self.dnd_ok = False
+        if TkinterDnD is None:
+            return
+        try:
+            TkinterDnD._require(self)
+
+            def register(w):
+                # la fenêtre principale (tk.Tk) n'est pas une cible : on inscrit tous ses widgets
+                if isinstance(w, tk.BaseWidget):
+                    try:
+                        w.drop_target_register(DND_FILES)
+                        w.dnd_bind("<<Drop>>", self._on_drop)
+                    except Exception:  # noqa: BLE001
+                        pass
+                for child in w.winfo_children():
+                    register(child)
+            register(self)
+            self.dnd_ok = True
+            self.drop_hint.config(text="Glissez ici des PDF, des documents Word, des dossiers ou des .zip")
+        except Exception:  # noqa: BLE001
+            self.dnd_ok = False
+
+    def _on_drop(self, event):
+        try:
+            paths = self.tk.splitlist(event.data)
+        except Exception:  # noqa: BLE001
+            paths = [event.data]
+        self.nb.select(self.tab_docs)
+        for p in paths:
+            if os.path.exists(p):
+                self._add_file(p)
+        return getattr(event, "action", "copy")
+
     # ------------------------------------------------------------- documents
     def _add_file(self, path):
         path = os.path.abspath(path)
@@ -243,8 +289,8 @@ class App(tk.Tk):
 
     def _browse(self):
         for f in filedialog.askopenfilenames(title="Choisir des documents",
-                                             filetypes=[("PDF et Word", "*.pdf *.docx"), ("PDF", "*.pdf"),
-                                                        ("Word", "*.docx")]):
+                                             filetypes=[("PDF, Word et zip", "*.pdf *.docx *.zip"), ("PDF", "*.pdf"),
+                                                        ("Word", "*.docx"), ("Archive zip", "*.zip")]):
             self._add_file(f)
 
     def _browse_dir(self):
@@ -327,9 +373,37 @@ class App(tk.Tk):
         bil, hl, focr = self.bilingual.get(), self.highlight.get(), self.force_ocr.get()
         make = self.get_translator
 
-        def job():
+        def translate_one(f, out_dir, prog):
             from .docxproc import translate_docx
             from .pdfproc import translate_pdf
+            if f.lower().endswith(".docx"):
+                res = translate_docx(f, out_dir, make, direction=direction,
+                                     highlight=hl, progress=prog, cancel=lambda: self.cancel_flag)
+                msg = (f"   {res.direction.upper()} - {res.units} paragraphe(s) traduit(s), "
+                       f"{res.seconds:.0f} s, {len(res.flagged)} passage(s) à vérifier")
+            else:
+                res = translate_pdf(f, out_dir, make, direction=direction, bilingual=bil,
+                                    highlight=hl, progress=prog, cancel=lambda: self.cancel_flag,
+                                    force_ocr=focr)
+                msg = (f"   {res.direction.upper()} - {res.pages} page(s), {res.seconds:.0f} s, "
+                       f"{len(res.flagged)} passage(s) à vérifier")
+                if res.layer_pages:
+                    msg += f", texte OCR existant réutilisé sur {len(res.layer_pages)} page(s)"
+                if res.same_lang_pages:
+                    msg += f", {len(res.same_lang_pages)} page(s) déjà dans la langue cible"
+                if res.scan_pages:
+                    msg += f", {len(res.scan_pages)} page(s) scannée(s) non traduite(s)"
+            self.q.put(("log", msg))
+            for o in res.outputs:
+                self.q.put(("log", "   -> " + os.path.basename(o)))
+            return res
+
+        def log_error(f):
+            with open(os.path.join(ROOT_DIR, "erreurs.log"), "a", encoding="utf-8") as lf:
+                lf.write(f"\n--- {f}\n{traceback.format_exc()}")
+
+        def job():
+            from .archive import translate_zip
             n = len(files)
             for i, f in enumerate(files):
                 if self.cancel_flag:
@@ -340,34 +414,33 @@ class App(tk.Tk):
                 def prog(frac, msg, i=i):
                     self.q.put(("progress", ((i + frac) / n, f"[{i + 1}/{n}] {msg}")))
                 try:
-                    if f.lower().endswith(".docx"):
-                        res = translate_docx(f, out_dir, make, direction=direction,
-                                             highlight=hl, progress=prog, cancel=lambda: self.cancel_flag)
-                        msg = (f"   {res.direction.upper()} - {res.units} paragraphe(s) traduit(s), "
-                               f"{res.seconds:.0f} s, {len(res.flagged)} passage(s) à vérifier")
+                    if f.lower().endswith(".zip"):
+                        def one(path, sub_out, p):
+                            try:
+                                return translate_one(path, sub_out, p)
+                            except InterruptedError:
+                                raise
+                            except Exception as e:  # noqa: BLE001
+                                self.q.put(("log", f"   ERREUR : {e}"))
+                                log_error(path)
+                                raise
+                        out_zip, results = translate_zip(f, out_dir, one, progress=prog,
+                                                         cancel=lambda: self.cancel_flag,
+                                                         log=lambda m: self.q.put(("log", m)))
+                        bad = sum(1 for _, r in results if isinstance(r, Exception))
+                        if out_zip:
+                            self.q.put(("log", f"   -> {os.path.basename(out_zip)} "
+                                               f"({len(results) - bad} document(s) traduit(s)"
+                                               + (f", {bad} en erreur" if bad else "") + ")"))
                     else:
-                        res = translate_pdf(f, out_dir, make, direction=direction, bilingual=bil,
-                                            highlight=hl, progress=prog, cancel=lambda: self.cancel_flag,
-                                            force_ocr=focr)
-                        msg = (f"   {res.direction.upper()} - {res.pages} page(s), {res.seconds:.0f} s, "
-                               f"{len(res.flagged)} passage(s) à vérifier")
-                        if res.layer_pages:
-                            msg += f", texte OCR existant réutilisé sur {len(res.layer_pages)} page(s)"
-                        if res.same_lang_pages:
-                            msg += f", {len(res.same_lang_pages)} page(s) déjà dans la langue cible"
-                        if res.scan_pages:
-                            msg += f", {len(res.scan_pages)} page(s) scannée(s) non traduite(s)"
+                        translate_one(f, out_dir, prog)
                     self.last_out_dir = out_dir
-                    self.q.put(("log", msg))
-                    for o in res.outputs:
-                        self.q.put(("log", "   -> " + os.path.basename(o)))
                 except InterruptedError:
                     self.q.put(("log", "   annulé."))
                     break
                 except Exception as e:  # noqa: BLE001
                     self.q.put(("log", f"   ERREUR : {e}"))
-                    with open(os.path.join(ROOT_DIR, "erreurs.log"), "a", encoding="utf-8") as lf:
-                        lf.write(f"\n--- {f}\n{traceback.format_exc()}")
+                    log_error(f)
             self.q.put(("done", None))
 
         self.worker = threading.Thread(target=job, daemon=True)
