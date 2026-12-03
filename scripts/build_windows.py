@@ -130,7 +130,8 @@ def main():
     ext = os.path.join(DIST, "ext", EXT_NAME)
     shutil.rmtree(os.path.join(DIST, "ext"), ignore_errors=True)
     ext_sp = os.path.join(ext, "site-packages")
-    run([sys.executable, "-m", "pip", "install", "-q", "--target", ext_sp, *PIP_WIN, *OCR_PACKAGES])
+    # --no-compile : pas de .pyc horodatés, l'archive reste identique d'une version à l'autre
+    run([sys.executable, "-m", "pip", "install", "-q", "--no-compile", "--target", ext_sp, *PIP_WIN, *OCR_PACKAGES])
     for f in glob.glob(os.path.join(ext_sp, "cv2", "opencv_videoio_ffmpeg*.dll")):
         os.remove(f)
     for d in glob.glob(os.path.join(ext_sp, "scipy", "**", "tests"), recursive=True):
@@ -196,11 +197,17 @@ def main():
     ext_zip = os.path.join(DIST, "OCR-precis.zip")
     if os.path.exists(ext_zip):
         os.remove(ext_zip)
+    # archive reproductible (ordre et dates fixes) : même empreinte tant que les bibliothèques
+    # de l'OCR précis ne changent pas, donc une copie sur le miroir reste valable
+    paths = sorted(os.path.join(d, f) for d, _, files in os.walk(ext) for f in files)
     with zipfile.ZipFile(ext_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-        for d, _, files in os.walk(ext):
-            for f in files:
-                p = os.path.join(d, f)
-                z.write(p, os.path.relpath(p, os.path.dirname(ext)))
+        for p in paths:
+            info = zipfile.ZipInfo(os.path.relpath(p, os.path.dirname(ext)).replace(os.sep, "/"),
+                                   date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            with open(p, "rb") as f:
+                z.writestr(info, f.read(), compresslevel=6)
     h = hashlib.sha256()
     with open(ext_zip, "rb") as f:
         for buf in iter(lambda: f.read(1 << 20), b""):

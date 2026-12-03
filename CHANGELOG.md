@@ -1,5 +1,9 @@
 # Historique
 
+## 0.21.2
+- Extension OCR précis construite de façon reproductible : même fichier, même empreinte d'une
+  version à l'autre tant que ses bibliothèques ne changent pas (copie sur le miroir durable).
+
 ## 0.21.1
 - Textes du programme et de la documentation : plus aucune mention de l'adresse du serveur
   miroir ; celle-ci est fournie au paquet lors de sa construction (variable du dépôt).
