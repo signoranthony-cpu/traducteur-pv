@@ -12,7 +12,7 @@ administrateur, aucun document ne quitte le PC.
 
 ## Confidentialité et protection des données
 
-L'outil a été conçu pour des pièces couvertes par le **secret de l'instruction** et le
+L'outil a été conçu pour des pièces couvertes par le **secret de l'information (ou de l'instruction)** et le
 **secret professionnel**, et contenant des **données à caractère personnel** (suspects,
 victimes, témoins, numéros de registre national, comptes bancaires…). D'où un principe
 unique : **aucune donnée ne quitte le poste de travail.**
@@ -47,7 +47,7 @@ Concrètement :
 
 **Conséquences juridiques (à titre indicatif).** Parce qu'aucune donnée n'est communiquée
 à un tiers, l'outil **n'emporte pas de violation du secret professionnel ni du secret de
-l'instruction**, et **n'introduit ni transfert de données, ni sous-traitant, ni transfert
+l'information (ou de l'instruction)**, et **n'introduit ni transfert de données, ni sous-traitant, ni transfert
 hors de l'Union européenne** au sens du RGPD et des règles applicables aux autorités
 judiciaires (directive « police-justice » 2016/680, loi du 30 juillet 2018). Le traitement
 des données reste celui que l'autorité effectue déjà sur ses propres dossiers, avec ses
