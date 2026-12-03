@@ -5,7 +5,8 @@ Fonctionne depuis Linux ou Windows, avec Python >= 3.10 et un accès Internet :
 
 Le paquet contient : Python 3.12 autonome (python-build-standalone), les bibliothèques
 compilées pour Windows x64, les DLL d'exécution Microsoft, l'application, les modèles
-d'OCR (Tesseract tessdata_fast FR/NL + OnnxTR).
+d'OCR rapide (Tesseract tessdata_fast FR/NL). L'OCR précis (OnnxTR) est une extension
+séparée, dist/OCR-precis.zip, téléchargée au premier démarrage (incluse dans le paquet complet).
 
 Modèles de traduction : inclus si modeles/fr-nl et modeles/nl-fr sont installés dans le
 dépôt (paquet « complet », zip -> TraducteurPV-complet.zip pour signor.be) ; sinon
@@ -36,15 +37,21 @@ PACKAGES = [
     "python-docx==1.2.0", "lxml==6.2.1", "typing_extensions==4.16.0",
     # OCR rapide (Tesseract)
     "tesserocr==2.13.0", "pillow==13.0.0",
-    # OCR précis (OnnxTR) et dépendances
-    "onnxtr==0.10.0", "onnxruntime==1.32.0", "opencv-python-headless==5.1.0.95", "scipy==1.18.1",
-    "pypdfium2==5.15.2", "pyclipper==1.4.0", "rapidfuzz==3.14.6", "huggingface_hub==2.5.0",
-    "httpx2==2.17.0", "httpcore2==2.17.0", "h11==0.16.0", "idna==3.20", "truststore==0.10.5",
-    "filelock==4.3.2", "tqdm==4.70.1", "six==1.17.0", "anyascii==0.3.3", "defusedxml==0.7.1",
-    "flatbuffers==25.12.19", "protobuf==7.36.2", "packaging==26.4",
+    # divers (langdetect)
+    "six==1.17.0", "packaging==26.4",
     # glisser-déposer dans la fenêtre (extension Tcl tkdnd, binaires inclus)
     "tkinterdnd2==0.7.0",
 ]
+# OCR précis (OnnxTR) : extension séparée « OCR-precis.zip », téléchargée au premier démarrage
+# (paquet léger) ou incluse dans le paquet complet. Doit rester compatible avec numpy ci-dessus.
+OCR_PACKAGES = [
+    "onnxtr==0.10.0", "onnxruntime==1.32.0", "opencv-python-headless==5.1.0.95", "scipy==1.18.1",
+    "pypdfium2==5.15.2", "pyclipper==1.4.0", "rapidfuzz==3.14.6", "huggingface_hub==2.5.0",
+    "httpx2==2.17.0", "httpcore2==2.17.0", "h11==0.16.0", "idna==3.20", "truststore==0.10.5",
+    "filelock==4.3.2", "tqdm==4.70.1", "anyascii==0.3.3", "defusedxml==0.7.1",
+    "flatbuffers==25.12.19", "protobuf==7.36.2",
+]
+EXT_NAME = "ocr-precis"
 SDIST_ONLY = ["langdetect==1.0.9"]          # pur Python, construit localement en wheel
 MSVC_RUNTIME = "msvc-runtime==14.51.36231"   # msvcp140.dll & co (exigé par ctranslate2)
 
@@ -118,8 +125,20 @@ def main():
         shutil.rmtree(os.path.join(sp, d), ignore_errors=True)
     for f in glob.glob(os.path.join(sp, "cv2", "opencv_videoio_ffmpeg*.dll")):
         os.remove(f)
-    for d in glob.glob(os.path.join(sp, "scipy", "**", "tests"), recursive=True):
+
+    # 4b. Extension « OCR précis » (bibliothèques + modèles OnnxTR), construite à part
+    ext = os.path.join(DIST, "ext", EXT_NAME)
+    shutil.rmtree(os.path.join(DIST, "ext"), ignore_errors=True)
+    ext_sp = os.path.join(ext, "site-packages")
+    run([sys.executable, "-m", "pip", "install", "-q", "--target", ext_sp, *PIP_WIN, *OCR_PACKAGES])
+    for f in glob.glob(os.path.join(ext_sp, "cv2", "opencv_videoio_ffmpeg*.dll")):
+        os.remove(f)
+    for d in glob.glob(os.path.join(ext_sp, "scipy", "**", "tests"), recursive=True):
         shutil.rmtree(d, ignore_errors=True)
+    shutil.rmtree(os.path.join(ext_sp, "bin"), ignore_errors=True)
+    os.makedirs(os.path.join(ext, "modeles"), exist_ok=True)
+    for url in ONNX_MODELS:
+        shutil.copy(fetch(url, os.path.join(CACHE, url.rsplit("/", 1)[-1])), os.path.join(ext, "modeles"))
 
     # 5. Application, lanceurs, modèles d'OCR
     shutil.copytree(os.path.join(ROOT, "app"), os.path.join(OUT, "app"),
@@ -142,17 +161,14 @@ def main():
         shutil.copy(fetch(TESSDATA + f"{lang}.traineddata", os.path.join(CACHE, f"{lang}.traineddata")), td)
     shutil.copy(fetch(TESSDATA + "LICENSE", os.path.join(CACHE, "LICENSE-tessdata")),
                 os.path.join(td, "LICENSE-tessdata.txt"))
-    od = os.path.join(OUT, "modeles", "ocr", "onnxtr")
-    os.makedirs(od, exist_ok=True)
-    for url in ONNX_MODELS:
-        shutil.copy(fetch(url, os.path.join(CACHE, url.rsplit("/", 1)[-1])), od)
 
     # 5b. Modèles de traduction déjà installés (paquet complet)
     complet = all(os.path.exists(os.path.join(ROOT, "modeles", p, "model.bin")) for p in ("fr-nl", "nl-fr"))
     if complet:
         for p in ("fr-nl", "nl-fr"):
             shutil.copytree(os.path.join(ROOT, "modeles", p), os.path.join(OUT, "modeles", p))
-        print("modèles de traduction inclus (paquet complet)")
+        shutil.copytree(ext, os.path.join(OUT, "extensions", EXT_NAME))
+        print("modèles de traduction et OCR précis inclus (paquet complet)")
 
     # 6. Pré-compilation (si l'interpréteur de construction est un Python 3.12)
     if sys.version_info[:2] == (3, 12):
@@ -172,6 +188,24 @@ def main():
                 p = os.path.join(d, f)
                 z.write(p, os.path.relpath(p, DIST))
     print(f"\nPaquet prêt : {zip_path} ({os.path.getsize(zip_path) / 1e6:.0f} Mo)")
+
+    # 8. Extension OCR précis seule (téléchargée au premier démarrage) + empreinte SHA-256
+    import hashlib
+    ext_zip = os.path.join(DIST, "OCR-precis.zip")
+    if os.path.exists(ext_zip):
+        os.remove(ext_zip)
+    with zipfile.ZipFile(ext_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for d, _, files in os.walk(ext):
+            for f in files:
+                p = os.path.join(d, f)
+                z.write(p, os.path.relpath(p, os.path.dirname(ext)))
+    h = hashlib.sha256()
+    with open(ext_zip, "rb") as f:
+        for buf in iter(lambda: f.read(1 << 20), b""):
+            h.update(buf)
+    with open(ext_zip + ".sha256", "w") as f:
+        f.write(h.hexdigest() + "  OCR-precis.zip\n")
+    print(f"Extension prête : {ext_zip} ({os.path.getsize(ext_zip) / 1e6:.0f} Mo)")
 
 
 if __name__ == "__main__":

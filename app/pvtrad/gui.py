@@ -136,7 +136,7 @@ class App(tk.Tk):
         self._refresh_models()
         self._refresh_list_state()
         self.after(100, self._poll)
-        if not all(models.is_installed(p) for p in PAIRS):
+        if not all(models.is_installed(p) for p in PAIRS) or not models.ocr_ext_installed():
             self.after(600, self._first_run_models)
 
     # ------------------------------------------------------------------ langue de l'interface
@@ -869,6 +869,14 @@ class App(tk.Tk):
         ok = all(models.is_installed(p) for p in PAIRS)
         tk.Label(mrow, text=self.t("Modèles de traduction : installés" if ok else "Modèles de traduction : à installer"),
                  bg=PANEL, fg=OK_FG if ok else WARN_FG, font=FONT).pack(side="left")
+        ocr_ok = models.ocr_ext_installed()
+        orow = tk.Frame(box, bg=PANEL)
+        orow.pack(fill="x", pady=(6, 0))
+        tk.Label(orow, text=self.t("OCR précis (scans difficiles) : installé" if ocr_ok else
+                                   "OCR précis (scans difficiles) : non installé"),
+                 bg=PANEL, fg=OK_FG if ocr_ok else WARN_FG, font=FONT).pack(side="left")
+        if ok and not ocr_ok:
+            self._button(orow, self.t("Installer"), lambda: (w.destroy(), self._install_models())).pack(side="right")
         if not ok:
             self._button(mrow, self.t("Installer les modèles"), lambda: (w.destroy(), self._install_models())).pack(side="right")
         ttk.Separator(box).pack(fill="x", pady=12)
@@ -917,12 +925,16 @@ class App(tk.Tk):
 
     def _first_run_models(self):
         """Premier démarrage : proposer le téléchargement unique des modèles de traduction."""
-        if not messagebox.askyesno(
-                "Traducteur PV",
-                self.t("Premier démarrage : les modèles de traduction doivent être téléchargés une seule fois "
-                       "(quelques centaines de Mo, quelques minutes).\n\n"
-                       "Source : signor.be, à défaut les serveurs de l'Université d'Helsinki. Seuls les modèles "
-                       "sont téléchargés ; aucun document n'est envoyé.\n\nTélécharger maintenant ?")):
+        need_tr = not all(models.is_installed(p) for p in PAIRS)
+        msg = (self.t("Premier démarrage : les modèles de traduction et l'OCR précis doivent être téléchargés "
+                      "une seule fois (quelques centaines de Mo, quelques minutes).\n\n"
+                      "Source : signor.be, à défaut les serveurs d'origine (Université d'Helsinki, GitHub). "
+                      "Seuls ces fichiers sont téléchargés ; aucun document n'est envoyé.\n\n"
+                      "Télécharger maintenant ?") if need_tr else
+               self.t("L'OCR précis (relecture des scans difficiles, environ 100 Mo) n'est pas encore "
+                      "installé. Sans lui, les scans sont lus par l'OCR rapide seul.\n\n"
+                      "Le télécharger maintenant ? (une seule fois ; aucun document n'est envoyé)"))
+        if not messagebox.askyesno("Traducteur PV", msg):
             return
         self._install_models()
 

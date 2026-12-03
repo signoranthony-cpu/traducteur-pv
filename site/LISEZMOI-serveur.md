@@ -7,6 +7,8 @@ traducteur-pv/
 ├── index.html                      page de téléchargement (ce dossier)
 ├── .htaccess                       pas de listing du dossier, zip en téléchargement
 ├── TraducteurPV-complet.zip        paquet complet, modèles inclus (nom fixe = « dernière version »)
+├── extensions/
+│   └── OCR-precis.zip              OCR précis (facultatif : sinon téléchargé depuis GitHub)
 └── modeles/
     ├── opusmt-fr-nl-ct2-int8.zip   modèles convertis (créés par « outils\Exporter les modeles pour signor.be.bat »)
     └── opusmt-nl-fr-ct2-int8.zip

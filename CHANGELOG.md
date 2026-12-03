@@ -1,5 +1,12 @@
 # Historique
 
+## 0.20
+- Paquet léger allégé : l'OCR précis (OnnxTR, relecture des scans difficiles) devient une
+  extension séparée « OCR-precis.zip », téléchargée au premier démarrage avec les modèles de
+  traduction (signor.be d'abord, sinon GitHub), vérifiée par empreinte SHA-256. Sans elle, les
+  scans sont lus par l'OCR rapide (Tesseract). Le paquet complet l'inclut.
+- Fenêtre Options : état et installation de l'OCR précis.
+
 ## 0.19
 - Premier démarrage : si les modèles de traduction manquent, le programme propose de les
   télécharger une seule fois (signor.be d'abord, sinon serveurs de l'Université d'Helsinki),

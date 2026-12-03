@@ -168,4 +168,23 @@ NL = {
         "De modellen konden niet gedownload worden (geen internettoegang of proxy).\n\n"
         "Oplossing: start het programma één keer op een pc met internet en kopieer daarna "
         "de map „modeles” naar deze pc. De details staan in het logboek.",
+    "Premier démarrage : les modèles de traduction et l'OCR précis doivent être téléchargés "
+    "une seule fois (quelques centaines de Mo, quelques minutes).\n\n"
+    "Source : signor.be, à défaut les serveurs d'origine (Université d'Helsinki, GitHub). "
+    "Seuls ces fichiers sont téléchargés ; aucun document n'est envoyé.\n\n"
+    "Télécharger maintenant ?":
+        "Eerste start: de vertaalmodellen en de nauwkeurige OCR moeten eenmalig gedownload worden "
+        "(enkele honderden MB, enkele minuten).\n\n"
+        "Bron: signor.be, anders de oorspronkelijke servers (Universiteit van Helsinki, GitHub). "
+        "Alleen deze bestanden worden gedownload; er wordt geen enkel document verstuurd.\n\n"
+        "Nu downloaden?",
+    "L'OCR précis (relecture des scans difficiles, environ 100 Mo) n'est pas encore "
+    "installé. Sans lui, les scans sont lus par l'OCR rapide seul.\n\n"
+    "Le télécharger maintenant ? (une seule fois ; aucun document n'est envoyé)":
+        "De nauwkeurige OCR (herlezen van moeilijke scans, ongeveer 100 MB) is nog niet "
+        "geïnstalleerd. Zonder deze OCR worden scans alleen met de snelle OCR gelezen.\n\n"
+        "Nu downloaden? (eenmalig; er wordt geen enkel document verstuurd)",
+    "OCR précis (scans difficiles) : installé": "Nauwkeurige OCR (moeilijke scans): geïnstalleerd",
+    "OCR précis (scans difficiles) : non installé": "Nauwkeurige OCR (moeilijke scans): niet geïnstalleerd",
+    "Installer": "Installeren",
 }

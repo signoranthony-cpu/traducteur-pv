@@ -1,5 +1,6 @@
-# Construit le paquet Windows « léger » (Python portable, bibliothèques, OCR ; sans les
-# modèles de traduction, téléchargés au premier démarrage) et le joint à la release GitHub
+# Construit le paquet Windows « léger » (Python portable, bibliothèques, OCR rapide ; sans
+# les modèles de traduction ni l'OCR précis, téléchargés au premier démarrage) et
+# l'extension OCR-precis.zip (+ son empreinte SHA-256) et le joint à la release GitHub
 # de la version, sous le nom fixe TraducteurPV.zip : le bouton « Télécharger » du README
 # (releases/latest/download/TraducteurPV.zip) sert ainsi toujours la dernière version.
 #
@@ -68,8 +69,9 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/TraducteurPV.zip --clobber
+            gh release upload "$TAG" dist/TraducteurPV.zip dist/OCR-precis.zip dist/OCR-precis.zip.sha256 --clobber
           else
-            gh release create "$TAG" dist/TraducteurPV.zip --target "$GITHUB_SHA" \
+            gh release create "$TAG" dist/TraducteurPV.zip dist/OCR-precis.zip dist/OCR-precis.zip.sha256 \
+              --target "$GITHUB_SHA" \
               --title "Version ${TAG}" --notes-file notes.md --latest
           fi

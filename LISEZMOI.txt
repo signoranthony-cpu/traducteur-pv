@@ -1,4 +1,4 @@
-TRADUCTEUR PV - FR <> NL - version test 0.19
+TRADUCTEUR PV - FR <> NL - version test 0.20
 ===========================================
 
 Traduction automatique, 100 % locale, du français vers le néerlandais et du néerlandais
@@ -27,7 +27,8 @@ Paquet léger (sans modèles) : les modèles se téléchargent une seule fois, s
 accès à Internet :
 a) Décompresser le zip dans un dossier.
 b) Lancer « Traducteur PV.bat » : au premier démarrage, le programme propose de télécharger
-   les modèles (ou double-cliquer sur « Installer les modeles.bat »). Rien n'est installé sur
+   les modèles de traduction et l'OCR précis (relecture des scans difficiles), ou
+   double-cliquer sur « Installer les modeles.bat ». Rien n'est installé sur
    le PC, tout est écrit dans le dossier. Source : signor.be (fichiers vérifiés par empreinte SHA-256),
    sinon les serveurs de l'Université d'Helsinki.
 c) Copier ensuite le dossier COMPLET (clé USB, partage réseau) sur les PC du parquet :

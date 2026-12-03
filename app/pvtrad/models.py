@@ -22,7 +22,7 @@ import time
 import urllib.request
 import zipfile
 
-from . import MODELS_DIR, PAIRS, ROOT_DIR
+from . import MODELS_DIR, OCR_EXT_DIR, PAIRS, ROOT_DIR, release_tag
 
 SOURCES = {
     "fr-nl": [
@@ -57,6 +57,120 @@ def sha256(path):
         for buf in iter(lambda: f.read(1 << 20), b""):
             h.update(buf)
     return h.hexdigest()
+
+
+# --------------------------------------------------------------------------
+# Extension « OCR précis » (OnnxTR) : relecture des scans difficiles
+# --------------------------------------------------------------------------
+GITHUB_RELEASES = "https://github.com/signoranthony-cpu/traducteur-pv/releases"
+OCR_EXT_FILE = "OCR-precis.zip"
+OCR_EXT_MIRROR = "https://signor.be/traducteur-pv/extensions/" + OCR_EXT_FILE
+
+
+def ocr_ext_installed() -> bool:
+    """OCR précis utilisable : extension installée, ou ancien paquet (0.19 et avant) qui
+    contenait déjà OnnxTR et ses modèles."""
+    if (os.path.isdir(os.path.join(OCR_EXT_DIR, "site-packages", "onnxtr"))
+            and glob.glob(os.path.join(OCR_EXT_DIR, "modeles", "*.onnx"))):
+        return True
+    try:
+        from . import ocr
+        return ocr.onnx_available()
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _ocr_ext_sources():
+    tag = release_tag()
+    return [("signor.be", OCR_EXT_MIRROR),
+            (f"GitHub, version {tag}", f"{GITHUB_RELEASES}/download/{tag}/{OCR_EXT_FILE}"),
+            ("GitHub, dernière version", f"{GITHUB_RELEASES}/latest/download/{OCR_EXT_FILE}")]
+
+
+def _expected_sha(log):
+    """Empreinte publiée avec la version sur GitHub (OCR-precis.zip.sha256), si joignable."""
+    tag = release_tag()
+    for url in (f"{GITHUB_RELEASES}/download/{tag}/{OCR_EXT_FILE}.sha256",
+                f"{GITHUB_RELEASES}/latest/download/{OCR_EXT_FILE}.sha256"):
+        dest = os.path.join(tempfile.gettempdir(), "pvtrad_ocr.sha256")
+        if _download_powershell(url, dest, lambda m: None) or _download_python(url, dest, lambda m: None, min_size=10):
+            try:
+                with open(dest, encoding="ascii", errors="ignore") as f:
+                    h = f.read().split()[0].lower()
+                if len(h) == 64:
+                    return h
+            except (OSError, IndexError):
+                pass
+    return None
+
+
+def install_ocr_ext(log=None, allow_download=True):
+    """Télécharge et installe l'extension OCR précis (environ 100 Mo). Facultative : sans elle,
+    les scans sont lus par Tesseract seul."""
+    _log("\n=== OCR précis (relecture des scans difficiles)", log)
+    if ocr_ext_installed():
+        _log("  déjà installé.", log)
+        return True
+    local = os.path.join(DL_DIR, OCR_EXT_FILE)
+    sha = None
+    if os.path.exists(local):
+        z = local
+        _log(f"  archive trouvée : {z}", log)
+    elif not allow_download:
+        return False
+    else:
+        os.makedirs(DL_DIR, exist_ok=True)
+        sha = _expected_sha(log)
+        z = None
+        for label, url in _ocr_ext_sources():
+            _log(f"  {label} : {url}", log)
+            if _download_powershell(url, local, log, min_size=1_000_000) or _download_python(url, local, log):
+                if sha and sha256(local) != sha:
+                    _log("  empreinte SHA-256 incorrecte : fichier rejeté.", log)
+                    os.remove(local)
+                    continue
+                z = local
+                break
+            if os.path.exists(local):
+                os.remove(local)
+        if not z:
+            _log("  ÉCHEC : extension non téléchargée (l'OCR rapide reste disponible).\n"
+                 f"  Téléchargement manuel : {GITHUB_RELEASES} ({OCR_EXT_FILE}),\n"
+                 f"  à copier dans : {DL_DIR}", log)
+            return False
+    try:
+        tmp = tempfile.mkdtemp(prefix="pvtrad_ocr_")
+        with zipfile.ZipFile(z) as zf:
+            bad = zf.testzip()
+            if bad:
+                raise RuntimeError(f"archive endommagée ({bad})")
+            for n in zf.namelist():
+                if ".." in n.replace("\\", "/").split("/") or n.startswith(("/", "\\")):
+                    raise RuntimeError("archive refusée : chemin suspect")
+            zf.extractall(tmp)
+        src = os.path.join(tmp, "ocr-precis")
+        if not os.path.isdir(os.path.join(src, "site-packages")):
+            raise RuntimeError("archive inattendue (dossier ocr-precis/site-packages absent)")
+        if os.path.exists(OCR_EXT_DIR):
+            shutil.rmtree(OCR_EXT_DIR)
+        os.makedirs(os.path.dirname(OCR_EXT_DIR), exist_ok=True)
+        shutil.move(src, OCR_EXT_DIR)
+        shutil.rmtree(tmp, ignore_errors=True)
+        if z == local and sha is not None:
+            os.remove(local)
+        sp = os.path.join(OCR_EXT_DIR, "site-packages")
+        if sp not in sys.path:
+            sys.path.append(sp)                      # utilisable tout de suite
+        try:
+            from . import ocr
+            ocr.ONNX_DIR = os.path.join(OCR_EXT_DIR, "modeles")
+        except Exception:  # noqa: BLE001
+            pass
+        _log("  OK.", log)
+        return True
+    except Exception as e:  # noqa: BLE001
+        _log(f"  ÉCHEC de l'installation : {e}", log)
+        return False
 
 
 def is_installed(pair: str) -> bool:
@@ -274,7 +388,7 @@ def smoke_test(pair, log=None):
     return out
 
 
-def install(pairs=PAIRS, log=None, allow_download=True):
+def install(pairs=PAIRS, log=None, allow_download=True, ocr=True):
     ok = True
     for pair in pairs:
         _log(f"\n=== Modèle {pair.upper()}", log)
@@ -302,6 +416,8 @@ def install(pairs=PAIRS, log=None, allow_download=True):
         except Exception as e:  # noqa: BLE001
             ok = False
             _log(f"  ÉCHEC de la conversion : {e}", log)
+    if ocr:
+        install_ocr_ext(log, allow_download)     # facultatif : n'empêche pas de traduire
     return ok
 
 

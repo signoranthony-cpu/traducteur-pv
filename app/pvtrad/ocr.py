@@ -6,6 +6,8 @@ Stratégie hybride :
   d'écran de documents d'identité…), la page est relue par OnnxTR (plus lent, plus précis).
 """
 
+import glob
+import importlib.util
 import os
 import re
 import statistics
@@ -13,7 +15,7 @@ import threading
 
 import pymupdf as fitz
 
-from . import MODELS_DIR
+from . import MODELS_DIR, OCR_EXT_DIR
 
 # Aucun accès réseau : les bibliothèques d'OCR ne doivent jamais tenter de télécharger
 # un modèle ni d'envoyer de télémétrie (les modèles sont fournis dans modeles\ocr).
@@ -29,7 +31,10 @@ _API = None
 _LOCK = threading.Lock()
 
 
-ONNX_DIR = os.path.join(MODELS_DIR, "ocr", "onnxtr")
+# modèles OnnxTR : extension « OCR précis » (0.20+), sinon ancien emplacement
+ONNX_DIR = os.path.join(OCR_EXT_DIR, "modeles")
+if not glob.glob(os.path.join(ONNX_DIR, "*.onnx")):
+    ONNX_DIR = os.path.join(MODELS_DIR, "ocr", "onnxtr")
 _PRED = None
 last_engine = {}          # numéro de page -> moteur utilisé (pour le rapport)
 
@@ -43,8 +48,12 @@ def tess_available() -> bool:
 
 
 def onnx_available() -> bool:
-    import glob
-    return bool(glob.glob(os.path.join(ONNX_DIR, "*fast_base*.onnx"))) and bool(
+    """OCR précis installé : modèles présents et bibliothèque OnnxTR importable."""
+    try:
+        lib = importlib.util.find_spec("onnxtr") is not None
+    except (ImportError, ValueError):
+        lib = False
+    return lib and bool(glob.glob(os.path.join(ONNX_DIR, "*fast_base*.onnx"))) and bool(
         glob.glob(os.path.join(ONNX_DIR, "parseq*.onnx")))
 
 
