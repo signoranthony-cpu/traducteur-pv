@@ -79,6 +79,8 @@ produits).
   résultats rassemblés dans `NOM_traductions.zip` avec la même arborescence. Décompression
   dans un dossier temporaire local, effacé à la fin du traitement.
 - **Glisser-déposer** : fichiers, dossiers et zip déposés depuis l'Explorateur dans la fenêtre.
+- **Interface** en français ou en néerlandais (pastille FR | NL) : liste des documents avec
+  aperçu de la page (original / traduction), options avancées rangées dans un menu.
 - **Onglet « Texte »** : traduction de texte libre (copier-coller), comme un traducteur en ligne.
 - **Dossiers mixtes / documents bilingues** : les pages, colonnes et passages déjà dans la
   langue cible sont laissés tels quels.
@@ -164,7 +166,8 @@ Détails : [`LISEZMOI.txt`](LISEZMOI.txt).
 
 ```
 app/pvtrad/        code de l'application
-  gui.py           interface (tkinter) : onglets Documents et Texte
+  gui.py           interface (tkinter) : liste + aperçu, texte libre, options
+  i18n.py          textes de l'interface en néerlandais
   pdfproc.py       PDF : extraction des zones, colonnes, réécriture, rapport
   docxproc.py      Word (.docx)
   ocr.py           OCR hybride Tesseract + OnnxTR

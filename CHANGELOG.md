@@ -1,5 +1,14 @@
 # Historique
 
+## 0.18
+- Nouvelle interface « liste + aperçu » : zone de dépôt, liste des documents avec résumé
+  (pages, langue reconnue, pages scannées) et état, aperçu de la page (original / traduction)
+  avec indication de la reconnaissance du texte scanné, actions « Ouvrir la traduction »,
+  « Voir le rapport », « Ouvrir le dossier », gros bouton Traduire / Arrêter.
+- Options spéciales rangées dans une fenêtre « Options » (libellés expliqués) ; journal
+  technique masqué (« Afficher le journal détaillé ») ; bandeau des modèles seulement s'ils manquent.
+- Programme en français ou en néerlandais (pastille FR | NL, choix retenu dans parametres.json).
+
 ## 0.17
 - Archives .zip : tous les PDF et .docx contenus (sous-dossiers, zip imbriqués) sont
   traduits ; résultats rassemblés dans « NOM_traductions.zip » avec la même arborescence.
