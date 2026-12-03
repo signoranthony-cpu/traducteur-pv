@@ -48,9 +48,9 @@ FONT = ("Segoe UI", 10) if os.name == "nt" else ("TkDefaultFont", 10)
 FONT_B = (FONT[0], 10, "bold")
 FONT_S = (FONT[0], 9)
 
-DIRECTIONS = [("auto", "Automatique (selon chaque document)"),
+DIRECTIONS = [("nl-fr", "Néerlandais → français"),
               ("fr-nl", "Français → néerlandais"),
-              ("nl-fr", "Néerlandais → français")]
+              ("auto", "Automatique (selon chaque document)")]
 OUT_NEXT = "À côté de chaque document (dossier « traductions »)"
 OUT_CHOOSE = "Dans un dossier choisi…"
 SETTINGS = os.path.join(ROOT_DIR, "parametres.json")
@@ -122,7 +122,7 @@ class App(tk.Tk):
         self.out_dir_choice = ""           # vide : à côté de chaque document
         self.dnd_ok = False
 
-        self.direction = tk.StringVar(value="auto")
+        self.direction = tk.StringVar(value="nl-fr")     # par défaut : néerlandais -> français
         self.bilingual = tk.BooleanVar(value=False)
         self.highlight = tk.BooleanVar(value=False)
         self.force_ocr = tk.BooleanVar(value=False)
@@ -157,6 +157,7 @@ class App(tk.Tk):
             self.opt_win.destroy()
         busy = bool(self.worker and self.worker.is_alive())
         self._view_val = self.view.get()
+        self._t_dir_val = self.t_dir.get()
         sel = self.tree.selection()
         src, tgt = self.t_src.get("1.0", "end-1c"), self.t_tgt.get("1.0", "end-1c")
         for w in self.winfo_children():
@@ -308,7 +309,7 @@ class App(tk.Tk):
         inner.pack(fill="x", padx=16, pady=10)
         tk.Label(inner, text=self.t("Sens de traduction"), bg=PANEL, fg=INK, font=FONT).pack(side="left")
         self.dir_combo = ttk.Combobox(inner, state="readonly", width=40, values=[self.t(lbl) for _, lbl in DIRECTIONS])
-        self.dir_combo.current(0)
+        self.dir_combo.current([k for k, _ in DIRECTIONS].index(self.direction.get()))
         self.dir_combo.bind("<<ComboboxSelected>>",
                             lambda e: self.direction.set(DIRECTIONS[self.dir_combo.current()][0]))
         self.dir_combo.pack(side="left", padx=10)
@@ -426,10 +427,10 @@ class App(tk.Tk):
     def _build_text(self, root):
         bar = tk.Frame(root, bg=BG)
         bar.pack(fill="x", padx=16, pady=(12, 6))
-        self.t_dir = tk.StringVar(value="auto")
+        self.t_dir = tk.StringVar(value=getattr(self, "_t_dir_val", "nl-fr"))
         tk.Label(bar, text=self.t("Sens :"), bg=BG, fg=INK, font=FONT).pack(side="left")
-        for v, lbl in [("auto", "Automatique"), ("fr-nl", "Français → néerlandais"),
-                       ("nl-fr", "Néerlandais → français")]:
+        for v, lbl in [("nl-fr", "Néerlandais → français"), ("fr-nl", "Français → néerlandais"),
+                       ("auto", "Automatique")]:
             ttk.Radiobutton(bar, text=self.t(lbl), value=v, variable=self.t_dir, style="Seg.Toolbutton").pack(side="left", padx=2)
         self._button(bar, self.t("⇄ Inverser"), self._swap).pack(side="left", padx=12)
         self.t_info = tk.Label(bar, text="", bg=BG, fg=MUTED, font=FONT_S)

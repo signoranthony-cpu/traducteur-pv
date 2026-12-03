@@ -1,5 +1,9 @@
 # Historique
 
+## 0.18.3
+- Sens de traduction par défaut : néerlandais -> français (au lieu d'automatique), dans
+  l'onglet Documents comme dans l'onglet Texte libre ; « Automatique » reste disponible.
+
 ## 0.18.2
 - Interface : boutons secondaires au style Windows (sans cadre noir), liste sans bordure,
   « ou un dossier… » à côté de « Parcourir… », flèches de l'aperçu plus lisibles et masquées
