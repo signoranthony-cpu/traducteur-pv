@@ -283,7 +283,7 @@ class App(tk.Tk):
             ttk.Radiobutton(pill, text=code.upper(), value=code, variable=self.ui_lang, style="Pill.Toolbutton",
                             command=self._set_lang).pack(side="left")
         self._button(head, self.t("Aide"), self._help).pack(side="right", padx=8)
-        self._button(head, self.t("Options"), self._options).pack(side="right")
+        self._button(head, self.t("Options"), self._open_options).pack(side="right")
 
         self.nb = ttk.Notebook(self, style="Hidden.TNotebook")
         self.nb.pack(fill="both", expand=True)
@@ -804,7 +804,7 @@ class App(tk.Tk):
             self._show_preview()
 
     # ------------------------------------------------------------------ fenêtres annexes
-    def _options(self):
+    def _open_options(self):
         if self.opt_win is not None and self.opt_win.winfo_exists():
             self.opt_win.lift()
             return
@@ -1107,7 +1107,25 @@ class App(tk.Tk):
 
 def main():
     files = [a for a in sys.argv[1:] if os.path.exists(a)]
-    App(files).mainloop()
+    try:
+        App(files).mainloop()
+    except Exception:  # noqa: BLE001
+        # lancé par pythonw : sans ceci, une erreur au démarrage ne laisse aucune trace
+        err = traceback.format_exc()
+        try:
+            with open(os.path.join(ROOT_DIR, "erreurs.log"), "a", encoding="utf-8") as f:
+                f.write("\n--- démarrage de l'interface\n" + err)
+        except OSError:
+            pass
+        try:
+            r = tk.Tk()
+            r.withdraw()
+            messagebox.showerror("Traducteur PV", "L'interface n'a pas pu démarrer.\n"
+                                 "Le détail est dans erreurs.log (dossier du programme) :\n\n" + err[-800:])
+            r.destroy()
+        except Exception:  # noqa: BLE001
+            pass
+        raise
 
 
 if __name__ == "__main__":

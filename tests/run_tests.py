@@ -99,6 +99,22 @@ def test_zip():
     assert not any("hors" in n for n in names)
 
 
+def test_gui_names():
+    """Aucune méthode de la fenêtre ne doit masquer une méthode interne de tkinter
+    (0.18 : « _options » empêchait la fenêtre de s'ouvrir)."""
+    import re
+    try:
+        import tkinter as tk
+    except ImportError:
+        print("  (tkinter absent : test ignoré)")
+        return
+    src = open(os.path.join(HERE, "..", "app", "pvtrad", "gui.py"), encoding="utf-8").read()
+    body = src[src.index("class App(tk.Tk):"):]
+    names = set(re.findall(r"^    def (\w+)\(", body, re.M)) | set(re.findall(r"self\.(\w+)\s*[:=]", body))
+    clash = (names & set(dir(tk.Tk))) - {"__init__"}
+    assert not clash, clash
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -1,5 +1,10 @@
 # Historique
 
+## 0.18.1
+- Correctif : la fenêtre ne s'ouvrait plus (une fonction de l'interface portait le même nom
+  qu'une fonction interne de tkinter). Test ajouté pour que cela ne se reproduise pas.
+- Une erreur au démarrage de l'interface est désormais affichée et notée dans erreurs.log.
+
 ## 0.18
 - Nouvelle interface « liste + aperçu » : zone de dépôt, liste des documents avec résumé
   (pages, langue reconnue, pages scannées) et état, aperçu de la page (original / traduction)
