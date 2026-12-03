@@ -1,6 +1,8 @@
 """Traducteur PV — traduction locale FR <-> NL de PDF judiciaires (version test, Opus-MT)."""
 
 __version__ = "0.12.0-test"
+AUTHOR = "Anthony Signor"
+CREDIT = f"Conception : {AUTHOR}"
 
 import os
 

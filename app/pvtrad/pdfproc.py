@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 import pymupdf as fitz
 
-from . import LANG_LABEL, __version__
+from . import CREDIT, LANG_LABEL, __version__
 from .textutils import check_translation, clearly_lang, detect_lang, looks_like_text
 
 HEADER_NOTE = {
@@ -815,6 +815,7 @@ def translate_pdf(src_path, out_dir, make_translator, direction="auto",
 
     meta = out_doc.metadata or {}
     meta.update({"title": f"Traduction automatique {direction.upper()} – {os.path.basename(src_path)}",
+                 "creator": f"Traducteur PV {__version__} – {CREDIT}",
                  "producer": f"Traducteur PV {__version__} – "
                              f"{(getattr(translator.engine, 'info', {}) or {}).get('modele', 'Opus-MT')}"})
     out_doc.set_metadata(meta)
@@ -860,6 +861,7 @@ def write_report(path, src_path, res: Result, translator):
     info = getattr(translator.engine, "info", {}) or {}
     lines = [
         "TRADUCTEUR PV – rapport de traduction automatique",
+        f"Traducteur PV {__version__} – {CREDIT}",
         "=" * 60,
         f"Document source : {os.path.basename(src_path)}",
         f"Sens            : {LANG_LABEL[s]} → {LANG_LABEL[t]}",

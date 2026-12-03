@@ -8,7 +8,7 @@ import traceback
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from . import PAIRS, ROOT_DIR, __version__
+from . import CREDIT, PAIRS, ROOT_DIR, __version__
 from . import models
 from .textutils import detect_lang
 
@@ -68,6 +68,8 @@ class App(tk.Tk):
         self.install_btn = ttk.Button(mod, text="Installer les modèles", command=self._install_models)
         self.install_btn.pack(side="right")
 
+        ttk.Label(self, text=f"Traducteur PV {__version__} - {CREDIT}", foreground="#777",
+                  font=("Segoe UI", 8) if os.name == "nt" else None).pack(side="bottom", anchor="e", padx=10, pady=(0, 4))
 
         nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True, padx=8, pady=6)

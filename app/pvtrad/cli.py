@@ -9,7 +9,9 @@ from .pdfproc import translate_pdf
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="traducteur-pv")
+    from . import CREDIT, __version__
+    ap = argparse.ArgumentParser(prog="traducteur-pv",
+                                 description=f"Traducteur PV {__version__} – {CREDIT}")
     ap.add_argument("pdf", nargs="+")
     ap.add_argument("--sens", default="auto", choices=["auto", "fr-nl", "nl-fr"])
     ap.add_argument("--sortie", default=None, help="dossier de sortie (défaut : à côté du PDF)")

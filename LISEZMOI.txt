@@ -9,6 +9,8 @@ vers le français :
 Aucun document n'est envoyé sur Internet. Rien n'est installé sur le PC : tout se trouve
 dans ce dossier. Moteur de traduction : Opus-MT (Université d'Helsinki).
 
+Conception : Anthony Signor.
+
 AVERTISSEMENT
 -------------
 Traduction automatique destinée à la COMPRÉHENSION d'un document, SANS VALEUR OFFICIELLE.

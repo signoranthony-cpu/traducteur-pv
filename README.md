@@ -5,6 +5,16 @@ procédure, circulaires) **sans aucune connexion Internet**, en conservant la mi
 Distribué sous forme d'un **zip portable pour Windows** : rien à installer, pas de droits
 administrateur, aucun document ne quitte le PC.
 
+Conception : **Anthony Signor**.
+
+<p align="center">
+  <a href="https://github.com/signoranthony-cpu/traducteur-pv/releases/latest">
+    <img src="https://img.shields.io/badge/T%C3%89L%C3%89CHARGER-la%20derni%C3%A8re%20version%20(Windows%2C%20zip)-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger la dernière version" height="48">
+  </a>
+</p>
+
+<p align="center"><sub>Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation.</sub></p>
+
 > ⚠️ **Traduction automatique destinée à la compréhension d'un document, sans valeur officielle.**
 > Elle ne remplace pas une traduction par un traducteur juré. **Toute pièce de procédure
 > officielle à joindre au dossier ou à communiquer à une partie doit toujours faire l'objet
@@ -176,6 +186,10 @@ Paquet Windows portable (depuis Linux ou Windows, avec Internet) :
 ```bash
 python scripts/build_windows.py            # -> dist/TraducteurPV-<version>.zip
 ```
+
+## Auteur
+
+Conception et développement : **Anthony Signor**.
 
 ## Licences
 

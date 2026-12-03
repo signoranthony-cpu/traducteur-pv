@@ -13,7 +13,7 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-from . import LANG_LABEL, __version__
+from . import CREDIT, LANG_LABEL, __version__
 from .textutils import check_translation, clearly_lang, detect_lang
 
 W_P, W_R, W_T = qn("w:p"), qn("w:r"), qn("w:t")
@@ -246,7 +246,7 @@ def translate_docx(src_path, out_dir, make_translator, direction="auto", highlig
         body.insert(0, note_p)
 
     doc.core_properties.title = f"Traduction automatique {direction.upper()} – {os.path.basename(src_path)}"
-    doc.core_properties.comments = f"Traducteur PV {__version__} – traduction automatique non officielle"
+    doc.core_properties.comments = f"Traducteur PV {__version__} ({CREDIT}) – traduction automatique non officielle"
 
     base = os.path.splitext(os.path.basename(src_path))[0]
     os.makedirs(out_dir, exist_ok=True)
@@ -258,6 +258,7 @@ def translate_docx(src_path, out_dir, make_translator, direction="auto", highlig
     rep = os.path.join(out_dir, f"{base}_{tgt_lang.upper()}_rapport.txt")
     lines = [
         "TRADUCTEUR PV – rapport de traduction automatique (Word)",
+        f"Traducteur PV {__version__} – {CREDIT}",
         "=" * 60,
         f"Document source : {os.path.basename(src_path)}",
         f"Sens            : {LANG_LABEL[src_lang]} → {LANG_LABEL[tgt_lang]}",
