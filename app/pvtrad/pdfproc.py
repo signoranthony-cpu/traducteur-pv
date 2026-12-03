@@ -871,7 +871,9 @@ def write_report(path, src_path, res: Result, translator):
         f"Durée           : {res.seconds:.0f} s",
         "",
         "AVERTISSEMENT : traduction automatique destinée à la compréhension du document.",
-        "Elle ne remplace pas une traduction par un traducteur juré.",
+        "Elle ne remplace pas une traduction par un traducteur juré : toute pièce de procédure",
+        "officielle à joindre au dossier ou à communiquer à une partie doit être traduite",
+        "par un traducteur juré.",
         "",
     ]
     if res.scan_pages:

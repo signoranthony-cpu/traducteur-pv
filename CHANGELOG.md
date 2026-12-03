@@ -6,7 +6,7 @@
 - Mémoire : juridictions et institutions (Hof van Cassatie, raadkamer, Openbaar Ministerie…).
 
 ## 0.11
-- Terminologie du nouveau Code pénal (versions officielles FR/NL de la COL 02/2026).
+- Terminologie du nouveau Code pénal (textes officiels bilingues).
 - Titres de structure (Chapitre 1er, Section 1re…), sommaires avec pointillés, numéros de
   note, montants « 2.080.000 » conservés.
 - Moins de fausses alertes (préfixes niet-/non-, répétitions normales d'un texte juridique).

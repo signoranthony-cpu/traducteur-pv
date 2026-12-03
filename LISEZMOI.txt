@@ -11,8 +11,10 @@ dans ce dossier. Moteur de traduction : Opus-MT (Université d'Helsinki).
 
 AVERTISSEMENT
 -------------
-Traduction automatique destinée à la COMPRÉHENSION d'un document. Elle ne remplace pas
-une traduction par un traducteur juré. Chaque document traduit porte une mention en ce sens.
+Traduction automatique destinée à la COMPRÉHENSION d'un document, SANS VALEUR OFFICIELLE.
+Elle ne remplace pas une traduction par un traducteur juré : toute pièce de procédure
+officielle à joindre au dossier ou à communiquer à une partie doit toujours être traduite
+par un traducteur juré. Chaque document traduit porte une mention en ce sens.
 
 1. MISE EN PLACE (une seule fois)
 ---------------------------------
@@ -88,7 +90,7 @@ Options :
 Dossier app\glossaires\ (fichiers modifiables avec le Bloc-notes, encodage UTF-8) :
 - memoire_nl-fr.csv / memoire_fr-nl.csv : expressions traduites de façon imposée
   (intitulés de formulaire, état civil, grades, qualifications, terminologie du nouveau
-  Code pénal tirée des versions officielles FR/NL de la COL 02/2026...). Le mode d'emploi est en
+  Code pénal reprise des textes officiels publiés dans les deux langues...). Le mode d'emploi est en
   tête de chaque fichier. C'est le moyen le plus efficace d'améliorer la traduction.
 - corrections_nl-fr.csv / corrections_fr-nl.csv : corrections appliquées après traduction.
 - noms_proteges.txt : noms propres recopiés tels quels partout (zones de police,

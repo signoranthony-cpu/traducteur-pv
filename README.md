@@ -5,8 +5,10 @@ procédure, circulaires) **sans aucune connexion Internet**, en conservant la mi
 Distribué sous forme d'un **zip portable pour Windows** : rien à installer, pas de droits
 administrateur, aucun document ne quitte le PC.
 
-> ⚠️ Traduction automatique destinée à la **compréhension** d'un document. Elle ne remplace
-> pas une traduction par un traducteur juré. Chaque document produit porte une mention en ce sens.
+> ⚠️ **Traduction automatique destinée à la compréhension d'un document, sans valeur officielle.**
+> Elle ne remplace pas une traduction par un traducteur juré. **Toute pièce de procédure
+> officielle à joindre au dossier ou à communiquer à une partie doit toujours faire l'objet
+> d'une traduction par un traducteur juré.** Chaque document produit porte une mention en ce sens.
 
 ## Confidentialité et protection des données
 
@@ -65,8 +67,8 @@ produits).
 - **Dossiers mixtes / documents bilingues** : les pages, colonnes et passages déjà dans la
   langue cible sont laissés tels quels.
 - **Terminologie belge** : mémoire de traduction (intitulés de formulaires de police, état
-  civil, grades, juridictions, terminologie du nouveau Code pénal tirée des versions
-  officielles FR/NL de la COL 02/2026), corrections NL → BE, noms propres protégés.
+  civil, grades, juridictions, infractions, terminologie du nouveau Code pénal reprise des
+  textes officiels publiés dans les deux langues), corrections NL → BE, noms propres protégés.
 - **Contrôles** : nombres et dates, jours de la semaine, négations, omissions, répétitions —
   passages suspects listés dans un rapport (et surlignés en option).
 
