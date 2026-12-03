@@ -25,7 +25,6 @@ Kennisname van het feit door de politie;Prise de connaissance du fait par la pol
 Aard vaststelling;Nature de la constatation
 Aangifte;Plainte
 Onthaal;Accueil
-Wijze van identificatie;Mode d'identification
 Niet nader bepaald;Non précisé
 Onbepaalde;Indéterminé
 Naam;Nom
@@ -356,3 +355,78 @@ verhoor cat.;audition cat.;partout
 verhalen:;relatons :;partout
 meerderjarig verdachte;suspect majeur;partout
 minderjarig verdachte;suspect mineur;partout
+# --- Requérant, source, identification, personne lésée (complément 0.16)
+de meldster;la requérante;partout
+de melder;le requérant;partout
+meldster;requérante;partout
+melder;requérant;partout
+de aangeefster;la déclarante;partout
+de aangever;le déclarant;partout
+Bron;Source
+Betrokkene is Bron;L'intéressé(e) a la qualité de source.
+Betrokkene is bron;L'intéressé(e) a la qualité de source.
+Voorlegging identiteitsdocument;Présentation du document d'identité
+Afgeleid uit onderzoek door politie;Déduit d'une enquête policière
+Afgeleid uit politioneel onderzoek;Déduit d'une enquête policière
+schrapping van ambtswege;radiation d'office;partout
+ambtshalve schrapping;radiation d'office;partout
+staat geseind;est signalé;partout
+Bondsrep.;Rép. féd.
+aan aanvankelijk PV;au PV initial;partout
+bij aanvankelijk PV;au PV initial;partout
+aanvankelijk PV;PV initial;partout
+wijze van identificatie;mode d'identification;partout
+# personne lésée (art. 5bis du titre préliminaire du Code de procédure pénale)
+Wenst na te denken om zich benadeelde te stellen;Souhaite réfléchir à l'opportunité de se déclarer personne lésée.
+Wenst na te denken om zich benadeelde persoon te stellen;Souhaite réfléchir à l'opportunité de se déclarer personne lésée.
+Wenst zich benadeelde persoon te stellen;Souhaite se déclarer personne lésée.
+Wenst zich geen benadeelde persoon te stellen;Ne souhaite pas se déclarer personne lésée.
+Wenst u zich benadeelde persoon te verklaren;Souhaitez-vous vous déclarer personne lésée ?
+Wenst u zich benadeelde persoon te stellen;Souhaitez-vous vous déclarer personne lésée ?
+zich benadeelde persoon te verklaren;se déclarer personne lésée;partout
+zich benadeelde persoon te stellen;se déclarer personne lésée;partout
+zich benadeelde te stellen;se déclarer personne lésée;partout
+zich benadeelde persoon verklaren;se déclarer personne lésée;partout
+zich benadeelde persoon stellen;se déclarer personne lésée;partout
+mij benadeelde persoon te verklaren;me déclarer personne lésée;partout
+mij benadeelde persoon te stellen;me déclarer personne lésée;partout
+u benadeelde persoon te verklaren;vous déclarer personne lésée;partout
+u benadeelde persoon te stellen;vous déclarer personne lésée;partout
+verklaring van benadeelde persoon;déclaration de personne lésée;partout
+hoedanigheid van benadeelde persoon;qualité de personne lésée;partout
+statuut van benadeelde persoon;statut de personne lésée;partout
+de benadeelde persoon;la personne lésée;partout
+benadeelde personen;personnes lésées;partout
+als benadeelde persoon;en tant que personne lésée;partout
+# pays
+Tsjechië;Tchéquie;partout
+Tsjechische Republiek;République tchèque;partout
+Albanië;Albanie;partout
+Roemenië;Roumanie;partout
+Bulgarije;Bulgarie;partout
+Polen;Pologne;partout
+Marokko;Maroc;partout
+Turkije;Turquie;partout
+Italië;Italie;partout
+Spanje;Espagne;partout
+Luxemburg;Luxembourg;partout
+Algerije;Algérie;partout
+Tunesië;Tunisie;partout
+Oekraïne;Ukraine;partout
+Rusland;Russie;partout
+Slowakije;Slovaquie;partout
+Hongarije;Hongrie;partout
+Servië;Serbie;partout
+Syrië;Syrie;partout
+Verenigd Koninkrijk;Royaume-Uni;partout
+Zwitserland;Suisse;partout
+Oostenrijk;Autriche;partout
+Griekenland;Grèce;partout
+Brazilië;Brésil;partout
+Georgië;Géorgie;partout
+Armenië;Arménie;partout
+Somalië;Somalie;partout
+Kameroen;Cameroun;partout
+Democratische Republiek Congo;République démocratique du Congo;partout
+(wettelijke verblijfplaats);(résidence légale);partout
+voorlegging identiteitsdocument;présentation du document d'identité;partout

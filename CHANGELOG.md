@@ -1,5 +1,17 @@
 # Historique
 
+## 0.16
+- Adjectifs de nationalité et de langue (« Belgische », « Franse », « Nederlandse ») traduits :
+  ils ne sont plus pris pour des noms propres.
+- « en Charleroi », « en Gand » -> « à Charleroi », « à Gand » (les pays gardent « en »).
+- Terminologie fixée : melder / meldster -> le requérant / la requérante ; « Bron » -> Source ;
+  « Schrapping van ambtswege » -> radiation d'office ; « staat geseind » -> est signalé ;
+  « Aan aanvankelijk PV » -> au PV initial ; « Wijze van identificatie » reconnu en milieu de ligne.
+- Personne lésée : formules usuelles (se déclarer personne lésée, déclaration / qualité /
+  statut de personne lésée, « Wenst na te denken om zich benadeelde te stellen »…), dans les
+  deux sens.
+- Noms de pays courants (Tchéquie, Albanie, Roumanie, Maroc, Turquie…), dans les deux sens.
+
 ## 0.15
 - Mises à jour réellement prises en compte : le paquet 0.12 contenait le code précompilé
   (« unchecked-hash »), que Python réutilisait même après remplacement des fichiers .py.

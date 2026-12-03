@@ -237,6 +237,28 @@ def _lev(a, b):
     return prev[-1]
 
 
+# Pays (féminins ou à voyelle : « en France », « en Irak ») : la préposition « en » est juste
+_FR_COUNTRIES_EN = {
+    "Belgique", "France", "Allemagne", "Albanie", "Tchéquie", "République tchèque", "Roumanie",
+    "Bulgarie", "Pologne", "Turquie", "Italie", "Espagne", "Algérie", "Tunisie", "Ukraine", "Russie",
+    "Slovaquie", "Hongrie", "Serbie", "Syrie", "Grèce", "Suisse", "Autriche", "Géorgie", "Arménie",
+    "Érythrée", "Somalie", "Guinée", "Irlande", "Angleterre", "Écosse", "Lituanie", "Lettonie",
+    "Estonie", "Croatie", "Slovénie", "Bosnie", "Macédoine", "Moldavie", "Libye", "Égypte", "Chine",
+    "Inde", "Afrique du Sud", "Mauritanie", "Côte d'Ivoire", "Flandre", "Wallonie", "Europe",
+    "Afghanistan", "Iran", "Irak", "Israël", "Ouzbékistan", "Équateur", "Uruguay",
+}
+
+
+def _fix_city_preposition(out, values):
+    """« en Charleroi », « en Gand » (nom de ville protégé : le modèle ne voit pas que c'est une
+    ville) -> « à Charleroi ». Les pays (« en France ») ne sont pas touchés."""
+    for v in values:
+        if not v or not v[:1].isupper() or v.isupper() or v in _FR_COUNTRIES_EN or " " in v.strip():
+            continue
+        out = re.sub(r"\b([Ee])n (?=" + re.escape(v) + r"\b)", lambda m: "À " if m.group(1) == "E" else "à ", out)
+    return out
+
+
 def repair_numbers(src, out):
     """Filet de sécurité : un long nombre de la source (n° de registre national, de compte, de
     téléphone…) altéré par le modèle (chiffre ajouté, perdu ou inversé) est remis à l'identique."""
@@ -467,6 +489,12 @@ class SegmentTranslator:
                 other += 1
         return mine >= 2 and other == 0 or mine >= 4 and mine >= 4 * other
 
+    def _nationality(self, w):
+        """Adjectif de nationalité ou de langue (majuscule en néerlandais) : à traduire."""
+        lw = w.lower()
+        return (self.src == "nl" and len(lw) >= 5 and lw.endswith(("se", "sche", "ische"))
+                and self.lex.get(lw, 1 << 30) < 60_000)
+
     def _caps_kind(self, text):
         """'caps' : rubrique ou texte en capitales à traduire ; 'keep' : nom(s), sigle, code."""
         rest = text
@@ -517,10 +545,12 @@ class SegmentTranslator:
                 take(_Span(m.start(), m.start() + len(val), val), val)
             for m in self.midcap.finditer(text):
                 words = m.group(0).split()
-                # on retire les mots « institutionnels » en tête (traduits normalement)
-                while words and (words[0] in _MIDCAP_STOP or words[0].lower() in self.memory.exact):
+                # on retire les mots « institutionnels » en tête (traduits normalement), et les
+                # adjectifs de nationalité ou de langue (« Belgische », « Franse », « Nederlandse »)
+                while words and (words[0] in _MIDCAP_STOP or words[0].lower() in self.memory.exact
+                                 or self._nationality(words[0])):
                     words = words[1:]
-                if words and not any(w in _MIDCAP_STOP for w in words):
+                if words and not any(w in _MIDCAP_STOP or self._nationality(w) for w in words):
                     phrase = " ".join(words)
                     start = m.start() + m.group(0).index(phrase)
                     take(_Span(start, start + len(phrase), phrase), phrase)
@@ -676,8 +706,10 @@ class SegmentTranslator:
             for i, out in zip(retry, plain):
                 results[i] = out.strip()
         final = []
-        for (text, caps), r in zip(segs, results):
+        for (text, caps), r, v in zip(segs, results, vals):
             r = repair_numbers(text, self.glossary.apply(r))
+            if self.tgt == "fr":
+                r = _fix_city_preposition(r, v)
             if text.strip()[:1].isupper() and r[:1].islower():
                 r = r[:1].upper() + r[1:]
             final.append(r.upper() if caps else r)
