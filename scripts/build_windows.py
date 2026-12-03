@@ -150,8 +150,10 @@ def main():
 
     # 6. Pré-compilation (si l'interpréteur de construction est un Python 3.12)
     if sys.version_info[:2] == (3, 12):
+        # bibliothèque standard figée : « unchecked-hash » (le plus rapide) ; l'application, elle,
+        # n'est PAS précompilée : une mise à jour copiée par-dessus doit toujours être prise en compte
         run([sys.executable, "-m", "compileall", "-q", "--invalidation-mode", "unchecked-hash",
-             os.path.join(py, "Lib"), os.path.join(OUT, "app")])
+             os.path.join(py, "Lib")])
 
     # 7. Zip
     zip_path = os.path.join(DIST, "TraducteurPV-complet.zip" if complet else f"TraducteurPV-{VERSION}.zip")

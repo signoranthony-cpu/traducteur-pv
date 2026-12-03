@@ -545,15 +545,30 @@ def has_text_layer(page) -> bool:
 
 
 def page_is_scan(page) -> bool:
-    """Page dont le texte visible est une image (avec ou sans couche OCR invisible)."""
-    if _visible_text_len(page) >= 40:
+    """Page dont le texte se lit sur une image ou un dessin, et non dans le texte du PDF :
+    - scan (image pleine page), avec ou sans couche OCR invisible ;
+    - image collée dans un PDF généré, accompagnée seulement d'un code-barres ou d'un en-tête ;
+    - texte « vectorisé » (lettres converties en tracés : impression en PDF « comme image »).
+    Contrôle : si le texte réel du PDF est trop peu abondant par rapport à ce qui est dessiné
+    sur la page, la page passe à l'OCR."""
+    visible = _visible_text_len(page)
+    if visible >= 600:
         return False
     area = page.rect.width * page.rect.height
     covered = 0.0
     for img in page.get_image_info():
         r = fitz.Rect(img["bbox"]) & page.rect
         covered += r.width * r.height
-    return covered > 0.5 * area
+    if covered > 0.5 * area and visible < 400:
+        return True
+    if covered > 0.25 * area and visible < 150:
+        return True
+    try:
+        items = sum(len(d["items"]) for d in page.get_cdrawings())
+    except Exception:  # noqa: BLE001
+        items = 0
+    # des milliers de petits tracés et presque pas de texte : lettres dessinées
+    return items > 2000 and visible < 400
 
 
 # --------------------------------------------------------------------------

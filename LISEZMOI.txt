@@ -1,4 +1,4 @@
-TRADUCTEUR PV - FR <> NL - version test 0.14
+TRADUCTEUR PV - FR <> NL - version test 0.15
 ===========================================
 
 Traduction automatique, 100 % locale, du français vers le néerlandais et du néerlandais

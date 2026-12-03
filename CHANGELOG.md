@@ -1,5 +1,15 @@
 # Historique
 
+## 0.15
+- Mises à jour réellement prises en compte : le paquet 0.12 contenait le code précompilé
+  (« unchecked-hash »), que Python réutilisait même après remplacement des fichiers .py.
+  Les lanceurs vident désormais ce cache à chaque démarrage et l'application n'est plus
+  précompilée. Conséquence : les corrections 0.10 à 0.14 n'étaient pas actives chez les
+  utilisateurs ayant mis à jour par-dessus la 0.12 (dont la réduction de taille des PDF).
+- Détection des pages à passer à l'OCR : une page dont le texte réel est trop peu abondant
+  par rapport à ce qui y est dessiné est lue par OCR (image collée accompagnée d'un simple
+  code-barres, lettres converties en tracés vectoriels).
+
 ## 0.14
 - Rubriques en capitales traduites (GEZINSSITUATIE, INLICHTINGEN, VRIJHEIDSBEROVING…) :
   un mot en capitales n'est plus pris d'office pour un nom. Décision par lexique NL/FR
