@@ -1,5 +1,12 @@
 # Historique
 
+## 0.19
+- Premier démarrage : si les modèles de traduction manquent, le programme propose de les
+  télécharger une seule fois (signor.be d'abord, sinon serveurs de l'Université d'Helsinki),
+  avec suivi dans la barre d'état et message clair en cas d'échec (PC sans Internet).
+- Paquet « léger » (sans modèles) téléchargeable depuis la page GitHub ; paquet complet
+  avec modèles publié séparément à chaque version majeure.
+
 ## 0.18.3
 - Sens de traduction par défaut : néerlandais -> français (au lieu d'automatique), dans
   l'onglet Documents comme dans l'onglet Texte libre ; « Automatique » reste disponible.

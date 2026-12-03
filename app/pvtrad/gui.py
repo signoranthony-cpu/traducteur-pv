@@ -136,6 +136,8 @@ class App(tk.Tk):
         self._refresh_models()
         self._refresh_list_state()
         self.after(100, self._poll)
+        if not all(models.is_installed(p) for p in PAIRS):
+            self.after(600, self._first_run_models)
 
     # ------------------------------------------------------------------ langue de l'interface
     def t(self, text, **kw):
@@ -913,20 +915,35 @@ class App(tk.Tk):
         else:
             self.models_bar.pack(fill="x", after=self.notice)
 
+    def _first_run_models(self):
+        """Premier démarrage : proposer le téléchargement unique des modèles de traduction."""
+        if not messagebox.askyesno(
+                "Traducteur PV",
+                self.t("Premier démarrage : les modèles de traduction doivent être téléchargés une seule fois "
+                       "(quelques centaines de Mo, quelques minutes).\n\n"
+                       "Source : signor.be, à défaut les serveurs de l'Université d'Helsinki. Seuls les modèles "
+                       "sont téléchargés ; aucun document n'est envoyé.\n\nTélécharger maintenant ?")):
+            return
+        self._install_models()
+
     def _install_models(self):
         if self.worker and self.worker.is_alive():
             return
+        self.installing = True
         self.go_btn.config(state="disabled")
-        self.status.config(text=self.t("Installation des modèles… (voir le journal détaillé)"))
-        self._show_log()
+        self.status.config(text=self.t("Téléchargement des modèles de traduction…"))
+        self.progress.config(mode="indeterminate")
+        self.progress.pack(fill="x", side="top")
+        self.progress.start(15)
 
         def job():
+            ok = False
             try:
                 ok = models.install(log=lambda m: self.q.put(("log", m)))
                 self.q.put(("log", "Installation terminée." if ok else "Installation incomplète."))
             except Exception:  # noqa: BLE001
                 self.q.put(("log", traceback.format_exc()))
-            self.q.put(("install_done", None))
+            self.q.put(("install_done", ok))
 
         self.worker = threading.Thread(target=job, daemon=True)
         self.worker.start()
@@ -1064,6 +1081,8 @@ class App(tk.Tk):
                 kind, data = self.q.get_nowait()
                 if kind == "log":
                     self._log(data)
+                    if getattr(self, "installing", False) and data.strip():
+                        self.status.config(text=data.strip()[:140])
                 elif kind == "info":
                     path, info = data
                     d = self.docs.get(path)
@@ -1090,8 +1109,20 @@ class App(tk.Tk):
                                                    "Choisissez un document pour ouvrir sa traduction.", n=done))
                     self._on_select()
                 elif kind == "install_done":
+                    self.installing = False
+                    self.progress.stop()
+                    self.progress.config(mode="determinate", value=0)
                     self._busy(False)
-                    self.status.config(text=self.t("Prêt"))
+                    if data:
+                        self.status.config(text=self.t("Modèles installés : prêt à traduire."))
+                    else:
+                        self.status.config(text=self.t("Prêt"))
+                        messagebox.showwarning(
+                            "Traducteur PV",
+                            self.t("Les modèles n'ont pas pu être téléchargés (pas d'accès Internet ou proxy).\n\n"
+                                   "Solution : lancer le programme une fois sur un PC connecté à Internet, puis "
+                                   "copier le dossier « modeles » sur ce PC. Le détail est dans le journal."))
+                        self._show_log()
                 elif kind == "text_done":
                     pair, result, warns = data
                     self.t_tgt.delete("1.0", "end")

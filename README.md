@@ -8,12 +8,15 @@ administrateur, aucun document ne quitte le PC.
 Conception : **Anthony Signor**.
 
 <p align="center">
-  <a href="https://signor.be/traducteur-pv/">
-    <img src="https://img.shields.io/badge/T%C3%89L%C3%89CHARGER-la%20derni%C3%A8re%20version%20(Windows%2C%20mod%C3%A8les%20inclus)-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger la dernière version" height="48">
+  <a href="https://github.com/signoranthony-cpu/traducteur-pv/releases/latest/download/TraducteurPV.zip">
+    <img src="https://img.shields.io/badge/T%C3%89L%C3%89CHARGER-la%20derni%C3%A8re%20version%20(Windows%2C%20zip)-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger la dernière version" height="48">
   </a>
 </p>
 
-<p align="center"><sub>Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation, aucun modèle à télécharger.</sub></p>
+<p align="center"><sub>Décompresser le zip, puis double-cliquer sur <b>Traducteur PV.bat</b>. Aucune installation.
+Au premier démarrage, les modèles de traduction sont téléchargés une seule fois.<br>
+<a href="https://github.com/signoranthony-cpu/traducteur-pv/releases">Toutes les versions</a>
+(dont le paquet complet, modèles inclus, pour les PC sans Internet)</sub></p>
 
 > ⚠️ **Traduction automatique destinée à la compréhension d'un document, sans valeur officielle.**
 > Elle ne remplace pas une traduction par un traducteur juré. **Toute pièce de procédure
@@ -153,12 +156,12 @@ traduction reprend la mise en forme du paragraphe d'origine.
 
 ## Utilisation (utilisateur final)
 
-1. Télécharger le paquet complet sur [signor.be/traducteur-pv](https://signor.be/traducteur-pv/)
-   et le décompresser (sur le PC de travail, une clé USB ou un partage réseau).
-2. Lancer `Traducteur PV.bat`. C'est tout.
-
-Paquet sans modèles (construit avec `scripts/build_windows.py`) : lancer une fois
-`Installer les modeles.bat` sur un PC avec Internet, puis copier le dossier complet.
+1. Télécharger la [dernière version](https://github.com/signoranthony-cpu/traducteur-pv/releases/latest/download/TraducteurPV.zip) et la décompresser.
+2. Lancer `Traducteur PV.bat`. Au premier démarrage, le programme propose de télécharger les
+   modèles de traduction (une seule fois ; signor.be, sinon Université d'Helsinki).
+3. PC de travail sans Internet : faire l'étape 2 sur un PC connecté, puis copier le dossier
+   complet ; ou prendre le **paquet complet** (modèles inclus) dans les
+   [versions publiées](https://github.com/signoranthony-cpu/traducteur-pv/releases).
 
 Détails : [`LISEZMOI.txt`](LISEZMOI.txt).
 

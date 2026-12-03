@@ -162,7 +162,8 @@ def main():
              os.path.join(py, "Lib")])
 
     # 7. Zip
-    zip_path = os.path.join(DIST, "TraducteurPV-complet.zip" if complet else f"TraducteurPV-{VERSION}.zip")
+    # noms fixes : le lien « dernière version » de GitHub pointe vers TraducteurPV.zip
+    zip_path = os.path.join(DIST, "TraducteurPV-complet.zip" if complet else "TraducteurPV.zip")
     if os.path.exists(zip_path):
         os.remove(zip_path)
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:

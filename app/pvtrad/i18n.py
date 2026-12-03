@@ -151,4 +151,21 @@ NL = {
     "Erreur : {e}": "Fout: {e}",
     "français": "Frans",
     "néerlandais": "Nederlands",
+    # premier démarrage
+    "Premier démarrage : les modèles de traduction doivent être téléchargés une seule fois "
+    "(quelques centaines de Mo, quelques minutes).\n\n"
+    "Source : signor.be, à défaut les serveurs de l'Université d'Helsinki. Seuls les modèles "
+    "sont téléchargés ; aucun document n'est envoyé.\n\nTélécharger maintenant ?":
+        "Eerste start: de vertaalmodellen moeten eenmalig gedownload worden "
+        "(enkele honderden MB, enkele minuten).\n\n"
+        "Bron: signor.be, anders de servers van de Universiteit van Helsinki. Alleen de modellen "
+        "worden gedownload; er wordt geen enkel document verstuurd.\n\nNu downloaden?",
+    "Téléchargement des modèles de traduction…": "Vertaalmodellen worden gedownload…",
+    "Modèles installés : prêt à traduire.": "Modellen geïnstalleerd: klaar om te vertalen.",
+    "Les modèles n'ont pas pu être téléchargés (pas d'accès Internet ou proxy).\n\n"
+    "Solution : lancer le programme une fois sur un PC connecté à Internet, puis "
+    "copier le dossier « modeles » sur ce PC. Le détail est dans le journal.":
+        "De modellen konden niet gedownload worden (geen internettoegang of proxy).\n\n"
+        "Oplossing: start het programma één keer op een pc met internet en kopieer daarna "
+        "de map „modeles” naar deze pc. De details staan in het logboek.",
 }
