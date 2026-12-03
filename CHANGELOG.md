@@ -1,5 +1,10 @@
 # Historique
 
+## 0.18.2
+- Interface : boutons secondaires au style Windows (sans cadre noir), liste sans bordure,
+  « ou un dossier… » à côté de « Parcourir… », flèches de l'aperçu plus lisibles et masquées
+  sans PDF choisi, liste du sens de traduction élargie.
+
 ## 0.18.1
 - Correctif : la fenêtre ne s'ouvrait plus (une fonction de l'interface portait le même nom
   qu'une fonction interne de tkinter). Test ajouté pour que cela ne se reproduise pas.

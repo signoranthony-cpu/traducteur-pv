@@ -234,6 +234,10 @@ class App(tk.Tk):
         st.map("Docs.Treeview", background=[("selected", "#DCE8F7")], foreground=[("selected", INK)])
         st.configure("Seg.Toolbutton", padding=(16, 6), font=FONT)
         st.configure("Pill.Toolbutton", padding=(9, 6), font=FONT_B)
+        st.configure("Sec.TButton", padding=(10, 4))
+        st.configure("Nav.TButton", padding=(0, 0), font=(FONT[0], 12, "bold"), width=3)
+        # liste sans le cadre noir du thème Windows
+        st.layout("Docs.Treeview", [("Docs.Treeview.treearea", {"sticky": "nswe"})])
 
     def _link(self, parent, text, cmd, bg=PANEL, fg=ACCENT, font=FONT):
         b = tk.Label(parent, text=text, fg=fg, bg=bg, font=font, cursor="hand2")
@@ -245,8 +249,7 @@ class App(tk.Tk):
             return tk.Button(parent, text=text, command=cmd, bg=ACCENT, fg="white", activebackground=ACCENT_DARK,
                              activeforeground="white", relief="flat", font=(FONT[0], 11, "bold"),
                              padx=22, pady=8, cursor="hand2", bd=0)
-        return tk.Button(parent, text=text, command=cmd, bg=PANEL, fg=INK, activebackground="#F0F2F5",
-                         relief="solid", bd=1, highlightthickness=0, font=FONT, padx=12, pady=4, cursor="hand2")
+        return ttk.Button(parent, text=text, command=cmd, style="Sec.TButton", cursor="hand2")
 
     # ------------------------------------------------------------------ fenêtre
     def _build(self):
@@ -304,7 +307,7 @@ class App(tk.Tk):
         inner = tk.Frame(bottom, bg=PANEL)
         inner.pack(fill="x", padx=16, pady=10)
         tk.Label(inner, text=self.t("Sens de traduction"), bg=PANEL, fg=INK, font=FONT).pack(side="left")
-        self.dir_combo = ttk.Combobox(inner, state="readonly", width=34, values=[self.t(lbl) for _, lbl in DIRECTIONS])
+        self.dir_combo = ttk.Combobox(inner, state="readonly", width=40, values=[self.t(lbl) for _, lbl in DIRECTIONS])
         self.dir_combo.current(0)
         self.dir_combo.bind("<<ComboboxSelected>>",
                             lambda e: self.direction.set(DIRECTIONS[self.dir_combo.current()][0]))
@@ -326,13 +329,13 @@ class App(tk.Tk):
         ph = tk.Frame(prev, bg=PANEL)
         ph.pack(fill="x", padx=12, pady=(10, 6))
         tk.Label(ph, text=self.t("Aperçu"), bg=PANEL, fg=INK, font=FONT_B).pack(side="left")
-        nav = tk.Frame(ph, bg=PANEL)
+        nav = self.nav = tk.Frame(ph, bg=PANEL)
         nav.pack(side="right")
-        self.prev_btn = self._button(nav, "‹", lambda: self._turn(-1))
+        self.prev_btn = ttk.Button(nav, text="‹", style="Nav.TButton", command=lambda: self._turn(-1))
         self.prev_btn.pack(side="left")
-        self.page_label = tk.Label(nav, text="", bg=PANEL, fg=INK, font=FONT, width=12)
+        self.page_label = tk.Label(nav, text="", bg=PANEL, fg=INK, font=FONT, width=11)
         self.page_label.pack(side="left")
-        self.next_btn = self._button(nav, "›", lambda: self._turn(1))
+        self.next_btn = ttk.Button(nav, text="›", style="Nav.TButton", command=lambda: self._turn(1))
         self.next_btn.pack(side="left")
         self.side = tk.StringVar(value="original")
         self.side_bar = tk.Frame(prev, bg=PANEL)
@@ -416,8 +419,8 @@ class App(tk.Tk):
         c.create_text(20, h / 2 + 11, anchor="w",
                       text=self.t("(un dossier entier aussi)") if self.dnd_ok else
                       self.t("Utilisez « Parcourir… » pour ajouter des fichiers"), fill=MUTED, font=FONT_S)
-        c.create_window(w - 16, h / 2 - 9, anchor="e", window=self.browse_btn)
-        c.create_window(w - 16, h / 2 + 17, anchor="e", window=self.dir_btn)
+        c.create_window(w - 16, h / 2, anchor="e", window=self.browse_btn)
+        c.create_window(w - 28 - self.browse_btn.winfo_reqwidth(), h / 2, anchor="e", window=self.dir_btn)
 
     # ------------------------------------------------------------------ onglet texte libre
     def _build_text(self, root):
@@ -725,6 +728,10 @@ class App(tk.Tk):
         d = self._selected()
         self.canvas.delete("all")
         self.caption.config(text="")
+        if d is None or d.kind != ".pdf":
+            self.nav.pack_forget()
+        else:
+            self.nav.pack(side="right")
         if d is None:
             self.page_label.config(text="")
             self.prev_text.pack_forget()
