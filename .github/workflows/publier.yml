@@ -44,6 +44,12 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Version $VERSION -> release $TAG"
 
+      - name: Adresse du miroir (variable MIROIR_URL du dépôt, facultative)
+        env:
+          MIROIR_URL: ${{ vars.MIROIR_URL }}
+        run: |
+          if [ -n "$MIROIR_URL" ]; then printf '%s' "$MIROIR_URL" > app/pvtrad/miroir.txt; echo "miroir configuré"; else echo "pas de miroir"; fi
+
       - name: Paquet Windows (sans modèles de traduction)
         run: |
           python scripts/build_windows.py

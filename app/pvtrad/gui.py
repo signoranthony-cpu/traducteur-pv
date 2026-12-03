@@ -928,7 +928,7 @@ class App(tk.Tk):
         need_tr = not all(models.is_installed(p) for p in PAIRS)
         msg = (self.t("Premier démarrage : les modèles de traduction et l'OCR précis doivent être téléchargés "
                       "une seule fois (quelques centaines de Mo, quelques minutes).\n\n"
-                      "Source : signor.be, à défaut les serveurs d'origine (Université d'Helsinki, GitHub). "
+                      "Source : serveurs du programme (Université d'Helsinki pour les modèles, GitHub). "
                       "Seuls ces fichiers sont téléchargés ; aucun document n'est envoyé.\n\n"
                       "Télécharger maintenant ?") if need_tr else
                self.t("L'OCR précis (relecture des scans difficiles, environ 200 Mo) n'est pas encore "

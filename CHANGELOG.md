@@ -1,5 +1,9 @@
 # Historique
 
+## 0.21.1
+- Textes du programme et de la documentation : plus aucune mention de l'adresse du serveur
+  miroir ; celle-ci est fournie au paquet lors de sa construction (variable du dépôt).
+
 ## 0.21
 - Téléchargement des modèles suivi en détail dans la barre d'état : élément en cours, Mo reçus
   sur le total, pourcentage, Mo restants, débit et temps restant estimé (barre de progression
@@ -15,13 +19,13 @@
 ## 0.20
 - Paquet léger allégé : l'OCR précis (OnnxTR, relecture des scans difficiles) devient une
   extension séparée « OCR-precis.zip », téléchargée au premier démarrage avec les modèles de
-  traduction (signor.be d'abord, sinon GitHub), vérifiée par empreinte SHA-256. Sans elle, les
+  traduction (depuis GitHub), vérifiée par empreinte SHA-256. Sans elle, les
   scans sont lus par l'OCR rapide (Tesseract). Le paquet complet l'inclut.
 - Fenêtre Options : état et installation de l'OCR précis.
 
 ## 0.19
 - Premier démarrage : si les modèles de traduction manquent, le programme propose de les
-  télécharger une seule fois (signor.be d'abord, sinon serveurs de l'Université d'Helsinki),
+  télécharger une seule fois (serveurs de l'Université d'Helsinki),
   avec suivi dans la barre d'état et message clair en cas d'échec (PC sans Internet).
 - Paquet « léger » (sans modèles) téléchargeable depuis la page GitHub ; paquet complet
   avec modèles publié séparément à chaque version majeure.
@@ -97,8 +101,8 @@
 - Correctif : erreur d'arrondi de PyMuPDF lors de l'ajustement du texte.
 
 ## 0.13
-- Paquet complet avec modèles, téléchargeable sur signor.be/traducteur-pv.
-- Installation des modèles : miroir signor.be (modèles déjà convertis, vérifiés par empreinte
+- Paquet complet avec modèles.
+- Installation des modèles : miroir (modèles déjà convertis, vérifiés par empreinte
   SHA-256) avant les serveurs d'Helsinki ; archive convertie acceptée aussi en dépôt manuel.
 - Export des modèles installés pour le miroir (outils/).
 - Mention « Conception : Anthony Signor » ; avertissement sur la traduction jurée obligatoire

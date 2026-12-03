@@ -13,3 +13,4 @@ modeles/ocr/onnxtr/*.onnx
 # environnement Python embarqué
 python/
 parametres.json
+app/pvtrad/miroir.txt

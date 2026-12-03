@@ -2,8 +2,9 @@
 
 Ordre des sources :
 1. archive déposée à la main dans modeles/telechargements/<paire>/ (aucun réseau) ;
-2. miroir signor.be : modèles déjà convertis (CTranslate2 int8), contrôlés par empreinte
-   SHA-256 fixée dans le code (modeles_signor.json) : rapide, aucune conversion ;
+2. miroir (adresse lue dans miroir.txt, fourni avec le paquet ; absent : étape ignorée) :
+   modèles déjà convertis (CTranslate2 int8), contrôlés par empreinte SHA-256 fixée dans
+   modeles_miroir.json : rapide, aucune conversion ;
 3. serveurs de l'Université d'Helsinki : modèle d'origine, converti localement.
 
 Seul module de l'application qui accède au réseau ; aucun document n'est jamais envoyé.
@@ -36,8 +37,22 @@ SOURCES = {
 }
 DL_DIR = os.path.join(MODELS_DIR, "telechargements")
 
-MIRROR_BASE = "https://signor.be/traducteur-pv/modeles/"
-MIRROR_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modeles_signor.json")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _mirror_root():
+    """Adresse du miroir (fichier miroir.txt placé dans le paquet à sa construction)."""
+    try:
+        with open(os.path.join(_HERE, "miroir.txt"), encoding="utf-8") as f:
+            url = f.read().strip()
+    except OSError:
+        return ""
+    return url if url.startswith("https://") else ""
+
+
+MIRROR_ROOT = _mirror_root()
+MIRROR_BASE = (MIRROR_ROOT.rstrip("/") + "/modeles/") if MIRROR_ROOT else ""
+MIRROR_FILE = os.path.join(_HERE, "modeles_miroir.json")
 CT2_FILES = ("model.bin", "config.json", "source.spm", "target.spm")
 
 
@@ -47,6 +62,8 @@ def mirror_entries():
         with open(MIRROR_FILE, encoding="utf-8") as f:
             data = json.load(f)
     except (OSError, ValueError):
+        return {}
+    if not MIRROR_BASE:
         return {}
     return {k: v for k, v in data.items() if isinstance(v, dict) and v.get("sha256") and v.get("fichier")}
 
@@ -64,7 +81,7 @@ def sha256(path):
 # --------------------------------------------------------------------------
 GITHUB_RELEASES = "https://github.com/signoranthony-cpu/traducteur-pv/releases"
 OCR_EXT_FILE = "OCR-precis.zip"
-OCR_EXT_MIRROR = "https://signor.be/traducteur-pv/extensions/" + OCR_EXT_FILE
+OCR_EXT_MIRROR = (MIRROR_ROOT.rstrip("/") + "/extensions/" + OCR_EXT_FILE) if MIRROR_ROOT else ""
 
 
 def ocr_ext_installed() -> bool:
@@ -82,7 +99,7 @@ def ocr_ext_installed() -> bool:
 
 def _ocr_ext_sources():
     tag = release_tag()
-    return [("signor.be", OCR_EXT_MIRROR),
+    return ([("miroir", OCR_EXT_MIRROR)] if OCR_EXT_MIRROR else []) + [
             (f"GitHub, version {tag}", f"{GITHUB_RELEASES}/download/{tag}/{OCR_EXT_FILE}"),
             ("GitHub, dernière version", f"{GITHUB_RELEASES}/latest/download/{OCR_EXT_FILE}")]
 
@@ -124,7 +141,7 @@ def install_ocr_ext(log=None, allow_download=True):
         sha = _expected_sha(log)
         z = None
         for label, url in _ocr_ext_sources():
-            _log(f"  {label} : {url}", log)
+            _log(f"  source : {label}" + ("" if label == "miroir" else f" ({url})"), log)
             if _download_powershell(url, local, log, min_size=1_000_000) or _download_python(url, local, log):
                 if sha and sha256(local) != sha:
                     _log("  empreinte SHA-256 incorrecte : fichier rejeté.", log)
@@ -290,7 +307,7 @@ def get_zip(pair, log=None, allow_download=True):
     if m:
         url = MIRROR_BASE + m["fichier"]
         dest = os.path.join(DL_DIR, pair, m["fichier"])
-        _log(f"  miroir signor.be (modèle déjà converti) : {url}", log)
+        _log("  source : miroir (modèle déjà converti)", log)
         if _download_powershell(url, dest, log) or _download_python(url, dest, log, min_size=1):
             if sha256(dest) == m["sha256"].lower():
                 _log("  empreinte SHA-256 vérifiée.", log)
@@ -348,7 +365,7 @@ def install_ct2_zip(pair, zip_path, log=None):
 
 
 def export_models(dest, pairs=PAIRS, log=None):
-    """Crée les archives des modèles installés + modeles_signor.json (à publier sur le miroir)."""
+    """Crée les archives des modèles installés + modeles_miroir.json (à publier sur le miroir)."""
     os.makedirs(dest, exist_ok=True)
     manifest = {}
     for pair in pairs:
@@ -364,11 +381,11 @@ def export_models(dest, pairs=PAIRS, log=None):
                     z.write(os.path.join(src, f), f"{pair}/{f}")
         manifest[pair] = {"fichier": name, "sha256": sha256(path), "taille": os.path.getsize(path)}
         _log(f"  {name} : {manifest[pair]['taille'] / 1e6:.0f} Mo, SHA-256 {manifest[pair]['sha256']}", log)
-    with open(os.path.join(dest, "modeles_signor.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(dest, "modeles_miroir.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
     _log(f"\nFichiers prêts dans {dest}\n"
-         f"- les .zip vont sur le serveur, dans {MIRROR_BASE}\n"
-         "- modeles_signor.json remplace app/pvtrad/modeles_signor.json dans le dépôt.", log)
+         "- les .zip vont sur le miroir, dans le dossier modeles/\n"
+         "- modeles_miroir.json remplace app/pvtrad/modeles_miroir.json dans le dépôt.", log)
     return manifest
 
 
@@ -445,7 +462,6 @@ def install(pairs=PAIRS, log=None, allow_download=True, ocr=True):
             _log(
                 "  ÉCHEC : impossible de télécharger le modèle.\n"
                 "  Solution manuelle : téléchargez sur un PC connecté à Internet\n"
-                + (f"    {MIRROR_BASE}{mirror_entries()[pair]['fichier']}\n  ou\n" if pair in mirror_entries() else "")
                 + "".join(f"    {u}\n" for _, u in SOURCES[pair][:1])
                 + f"  puis copiez le fichier .zip dans le dossier :\n    {os.path.join(DL_DIR, pair)}\n"
                 "  et relancez « Installer les modeles.bat ».", log)

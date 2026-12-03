@@ -9,7 +9,7 @@ d'OCR rapide (Tesseract tessdata_fast FR/NL). L'OCR précis (OnnxTR) est une ext
 séparée, dist/OCR-precis.zip, téléchargée au premier démarrage (incluse dans le paquet complet).
 
 Modèles de traduction : inclus si modeles/fr-nl et modeles/nl-fr sont installés dans le
-dépôt (paquet « complet », zip -> TraducteurPV-complet.zip pour signor.be) ; sinon
+dépôt (paquet « complet », zip -> TraducteurPV-complet.zip) ; sinon
 l'utilisateur les installe avec « Installer les modeles.bat ».
 """
 

@@ -1,9 +1,0 @@
-# signor.be/traducteur-pv/ : page de téléchargement + fichiers volumineux
-Options -Indexes
-AddType application/zip .zip
-<IfModule mod_headers.c>
-  <FilesMatch "\.zip$">
-    Header set Content-Disposition "attachment"
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
-</IfModule>

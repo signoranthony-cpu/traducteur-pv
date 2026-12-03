@@ -46,7 +46,7 @@ Concrètement :
 - **Modèles fournis avec le programme.** Le paquet complet (bouton ci-dessus) contient déjà
   les modèles de traduction : le poste de travail n'a jamais besoin d'Internet. Le paquet
   sans modèles peut les récupérer une fois avec `Installer les modeles.bat` (miroir
-  signor.be, fichiers contrôlés par empreinte SHA-256, ou serveurs de l'Université
+  miroir dont les fichiers sont contrôlés par empreinte SHA-256, ou serveurs de l'Université
   d'Helsinki) : ce téléchargement va dans un seul sens et **ne transmet aucun document**.
   Dans le code, seul `app/pvtrad/models.py` contient un accès réseau ; il n'est appelé que
   par cette installation.
@@ -158,7 +158,7 @@ traduction reprend la mise en forme du paragraphe d'origine.
 
 1. Télécharger la [dernière version](https://github.com/signoranthony-cpu/traducteur-pv/releases/latest/download/TraducteurPV.zip) et la décompresser.
 2. Lancer `Traducteur PV.bat`. Au premier démarrage, le programme propose de télécharger les
-   modèles de traduction (une seule fois ; signor.be, sinon Université d'Helsinki).
+   modèles de traduction (une seule fois).
 3. PC de travail sans Internet : faire l'étape 2 sur un PC connecté, puis copier le dossier
    complet ; ou prendre le **paquet complet** (modèles inclus) dans les
    [versions publiées](https://github.com/signoranthony-cpu/traducteur-pv/releases).
@@ -176,16 +176,15 @@ app/pvtrad/        code de l'application
   ocr.py           OCR hybride Tesseract + OnnxTR
   engine.py        traduction : Opus-MT, mémoire, protections, glossaire
   textutils.py     langue, découpage en phrases, contrôles qualité
-  models.py        installation des modèles (miroir signor.be vérifié par SHA-256, ou
+  models.py        installation des modèles (miroir vérifié par SHA-256, ou
                    conversion des modèles d'origine), export pour le miroir
-  modeles_signor.json  empreintes SHA-256 des modèles publiés sur signor.be
+  modeles_miroir.json  empreintes SHA-256 des modèles publiés sur le miroir
   archive.py       archives .zip
   cli.py           ligne de commande
 app/glossaires/    mémoire de traduction, corrections, noms protégés (éditables)
 modeles/           emplacement des modèles (non versionnés)
 scripts/           construction du paquet Windows portable
-outils/            export des modèles installés pour le miroir signor.be
-site/              page de téléchargement signor.be/traducteur-pv (voir site/LISEZMOI-serveur.md)
+outils/            export des modèles installés pour le miroir
 tests/             PV fictifs et tests sans modèle (traduction simulée)
 *.bat              lanceurs Windows
 ```

@@ -29,7 +29,7 @@ a) Décompresser le zip dans un dossier.
 b) Lancer « Traducteur PV.bat » : au premier démarrage, le programme propose de télécharger
    les modèles de traduction et l'OCR précis (relecture des scans difficiles), ou
    double-cliquer sur « Installer les modeles.bat ». Rien n'est installé sur
-   le PC, tout est écrit dans le dossier. Source : signor.be (fichiers vérifiés par empreinte SHA-256),
+   le PC, tout est écrit dans le dossier. Les fichiers téléchargés sont vérifiés,
    sinon les serveurs de l'Université d'Helsinki.
 c) Copier ensuite le dossier COMPLET (clé USB, partage réseau) sur les PC du parquet :
    il fonctionne directement, sans Internet.
