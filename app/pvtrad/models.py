@@ -105,7 +105,7 @@ def _expected_sha(log):
 
 
 def install_ocr_ext(log=None, allow_download=True):
-    """Télécharge et installe l'extension OCR précis (environ 100 Mo). Facultative : sans elle,
+    """Télécharge et installe l'extension OCR précis (environ 200 Mo). Facultative : sans elle,
     les scans sont lus par Tesseract seul."""
     _log("\n=== OCR précis (relecture des scans difficiles)", log)
     if ocr_ext_installed():

@@ -931,7 +931,7 @@ class App(tk.Tk):
                       "Source : signor.be, à défaut les serveurs d'origine (Université d'Helsinki, GitHub). "
                       "Seuls ces fichiers sont téléchargés ; aucun document n'est envoyé.\n\n"
                       "Télécharger maintenant ?") if need_tr else
-               self.t("L'OCR précis (relecture des scans difficiles, environ 100 Mo) n'est pas encore "
+               self.t("L'OCR précis (relecture des scans difficiles, environ 200 Mo) n'est pas encore "
                       "installé. Sans lui, les scans sont lus par l'OCR rapide seul.\n\n"
                       "Le télécharger maintenant ? (une seule fois ; aucun document n'est envoyé)"))
         if not messagebox.askyesno("Traducteur PV", msg):

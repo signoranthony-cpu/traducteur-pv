@@ -178,10 +178,10 @@ NL = {
         "Bron: signor.be, anders de oorspronkelijke servers (Universiteit van Helsinki, GitHub). "
         "Alleen deze bestanden worden gedownload; er wordt geen enkel document verstuurd.\n\n"
         "Nu downloaden?",
-    "L'OCR précis (relecture des scans difficiles, environ 100 Mo) n'est pas encore "
+    "L'OCR précis (relecture des scans difficiles, environ 200 Mo) n'est pas encore "
     "installé. Sans lui, les scans sont lus par l'OCR rapide seul.\n\n"
     "Le télécharger maintenant ? (une seule fois ; aucun document n'est envoyé)":
-        "De nauwkeurige OCR (herlezen van moeilijke scans, ongeveer 100 MB) is nog niet "
+        "De nauwkeurige OCR (herlezen van moeilijke scans, ongeveer 200 MB) is nog niet "
         "geïnstalleerd. Zonder deze OCR worden scans alleen met de snelle OCR gelezen.\n\n"
         "Nu downloaden? (eenmalig; er wordt geen enkel document verstuurd)",
     "OCR précis (scans difficiles) : installé": "Nauwkeurige OCR (moeilijke scans): geïnstalleerd",

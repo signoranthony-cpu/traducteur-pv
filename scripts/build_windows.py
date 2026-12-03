@@ -136,6 +136,8 @@ def main():
     for d in glob.glob(os.path.join(ext_sp, "scipy", "**", "tests"), recursive=True):
         shutil.rmtree(d, ignore_errors=True)
     shutil.rmtree(os.path.join(ext_sp, "bin"), ignore_errors=True)
+    for f in glob.glob(os.path.join(ext_sp, "*.whl")):
+        os.remove(f)
     os.makedirs(os.path.join(ext, "modeles"), exist_ok=True)
     for url in ONNX_MODELS:
         shutil.copy(fetch(url, os.path.join(CACHE, url.rsplit("/", 1)[-1])), os.path.join(ext, "modeles"))

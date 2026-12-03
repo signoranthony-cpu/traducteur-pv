@@ -1,5 +1,9 @@
 # Historique
 
+## 0.20.1
+- Taille annoncée de l'OCR précis corrigée (environ 200 Mo) ; extension nettoyée.
+- Paquet léger : environ 120 Mo (contre 340 Mo en 0.19).
+
 ## 0.20
 - Paquet léger allégé : l'OCR précis (OnnxTR, relecture des scans difficiles) devient une
   extension séparée « OCR-precis.zip », téléchargée au premier démarrage avec les modèles de
