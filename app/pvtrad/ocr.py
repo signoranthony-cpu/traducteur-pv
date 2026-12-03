@@ -7,6 +7,7 @@ Stratégie hybride :
 """
 
 import os
+import re
 import statistics
 import threading
 
@@ -196,6 +197,7 @@ def ocr_rows(page, pno=None):
             else:
                 cur.append(w)
         chunks.append(_mk_chunk(cur, h, factor))
+    chunks = [c for c in chunks if c is not None]
     # regroupe en rangées les morceaux qui se chevauchent verticalement
     chunks.sort(key=lambda c: (c["rect"].y0 + c["rect"].y1) / 2)
     rows = []
@@ -222,11 +224,48 @@ def ocr_rows(page, pno=None):
     return out, rejected
 
 
+_OCR_FIX = [(re.compile(r"\bPRO\s*[JI1l|]?\s?USTITIA\b"), "PRO JUSTITIA")]
+
+
+def _clean_words(words):
+    """Bords de cadres lus comme des caractères : « [BETROKKENE(N) », « (VEILIGHEIDSFOUILLE »,
+    « Wijk | » -> on retire le caractère parasite (et les « mots » qui ne sont que cela).
+    Renvoie (mots, indices des mots raccourcis : leur boîte inclut le trait du cadre)."""
+    words = [w for w in words if not (len(w[0]) <= 2 and set(w[0]) <= set("|[]{}!"))]
+    trimmed = set()
+    if not words:
+        return words, trimmed
+    text = " ".join(w[0] for w in words)
+    first, last = words[0][0], words[-1][0]
+    if first[:1] in "[{|" or (first[:1] == "(" and ")" not in text):
+        if len(first) > 1:
+            words[0] = (first[1:].lstrip("|"), words[0][1])
+            trimmed.add(0)
+    if last[-1:] in "]}|" and not (last[-1:] == "]" and "[" in text):
+        if len(last) > 1:
+            words[-1] = (last[:-1].rstrip("|"), words[-1][1])
+            trimmed.add(len(words) - 1)
+    return words, trimmed
+
+
 def _mk_chunk(words, h, factor=1.15):
+    words, trimmed = _clean_words(list(words))
+    if not words:
+        return None
+    # hauteur propre au morceau (une ligne Tesseract peut mêler un grand titre et du petit texte) ;
+    # un mot collé à un trait de cadre a une boîte trop haute (le trait dépasse les lettres)
+    hs = [w[1].height for i, w in enumerate(words) if i not in trimmed]
+    if hs:
+        # hauteurs très disparates (boîte de mot gonflée par un logo, un trait) : la plus petite
+        h = min(hs) if max(hs) > 1.8 * min(hs) else statistics.median(hs)
+    else:
+        h = min(h, statistics.median(w[1].height for w in words) * 0.45)
     r = fitz.Rect(words[0][1])
     for _, wr in words[1:]:
         r |= wr
     text = " ".join(w[0] for w in words)
+    for pat, rep in _OCR_FIX:
+        text = pat.sub(rep, text)
     # hauteur des boîtes de mots Tesseract ≈ hauteur des capitales/ascendantes
     size = round(max(6.0, min(28.0, h * factor)) * 2) / 2
     return {"text": text, "rect": r, "spans": None,

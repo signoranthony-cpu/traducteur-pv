@@ -1,0 +1,4 @@
+Listes des 120 000 mots les plus fréquents du néerlandais et du français, extraites des données
+de wordfreq (Robyn Speer et al., https://github.com/rspeer/wordfreq), licence CC-BY-SA 4.0.
+Usage : distinguer une rubrique en capitales (« INLICHTINGEN », à traduire) d'un nom de famille
+(« VERSTRAETEN », à recopier). Les noms relevés dans le document restent prioritaires.

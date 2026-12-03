@@ -233,3 +233,126 @@ vereenvoudigd proces-verbaal;procès-verbal simplifié;partout
 gerechtelijke politie;police judiciaire;partout
 officier van gerechtelijke politie;officier de police judiciaire;partout
 op vordering van;sur réquisition de;partout
+# --- Rubriques et mentions des PV de police (formulaires ISLP, procédure Salduz)
+Gezinssituatie;Situation familiale
+Melding;Appel
+Ter plaatse;Sur place
+Nadeel;Préjudice
+Slachtofferbejegening;Assistance policière aux victimes
+Antecedenten;Antécédents
+Verhoren;Auditions
+Verhoor;Audition
+Bijlagen;Annexes
+Feit;Fait
+Vaststellingen;Constatations
+Betrokkene(n);Personne(s) concernée(s)
+Betrokkenen;Personnes concernées
+Betrokken personen;Personnes concernées
+Vrijheidsberoving;Privation de liberté
+Bevestiging van vrijheidsberoving;Confirmation de la privation de liberté
+Bevestiging van de vrijheidsberoving;Confirmation de la privation de liberté
+Veiligheidsfouille;Fouille de sécurité
+Gerechtelijke fouille;Fouille judiciaire
+Overbrenging;Transfert
+Handboeien;Menottes
+Overbrenging - handboeien;Transfert - menottes
+Seining;Signalement
+Ontseining;Retrait du signalement
+Gerechtelijke triptiek;Triptyque judiciaire
+Relaas der feiten;Relation des faits
+Relaas van de feiten;Relation des faits
+Relaas;Relation des faits
+Invrijheidstelling;Mise en liberté
+Vrijlating;Libération
+Procedure benadeelde persoon;Procédure personne lésée
+Procedure Salduz;Procédure Salduz
+Vrije vertaling;Traduction libre
+Burg.staat;État civil
+Burg. staat;État civil
+Burgerlijke staat;État civil
+Burgerlijke stand;État civil
+Rijksregisternr.;N° de registre national
+Rijksregisternr;N° de registre national
+Wettelijke verblijfplaats;Résidence légale
+Individuele beschrijving;Description individuelle
+Foto;Photo
+Vingerafdrukken;Empreintes digitales
+Notities;Notes
+(verhoord);(entendu)
+Neen;Non
+Nee;Non
+Ja;Oui
+Toegezonden op;Transmis le
+Toegezonden aan;Transmis à
+Voorbehouden bestemmeling;Destinataire réservé
+Geviseerd;Visé
+Aantal bijlagen;Nombre d'annexes
+Bestemmeling;Destinataire
+Navolgend proces-verbaal;Procès-verbal subséquent
+Wijze van ter kenniskoming;Mode de prise de connaissance
+Tijdstip;Moment
+Locatie;Lieu
+Ter plaatse op datum en uur;Sur place (date et heure)
+Vergezeld van;Accompagné de
+Lichamelijk letsel;Lésions corporelles
+Arbeidsongeschiktheid;Incapacité de travail
+Waarvan akte;Dont acte
+Omstandigheden van het verhoor;Circonstances de l'audition
+Dossierbeheerder;Gestionnaire du dossier
+Uw bericht van;Votre lettre du
+Uw kenmerk;Votre référence
+Ons kenmerk;Notre référence
+Openingsuren;Heures d'ouverture
+Bureeluren;Heures de bureau
+Kantooruren;Heures de bureau
+Geachte;Madame, Monsieur,
+Geachte heer, mevrouw;Madame, Monsieur,
+Hoogachtend;Veuillez agréer nos salutations distinguées.
+Met vriendelijke groeten;Salutations distinguées
+Wijk;Quartier
+Indicator;Indicateur
+Zonder gevolg;Sans suite
+Model;Modèle
+Categorie I: Getuigen en slachtoffers;Catégorie I : témoins et victimes
+Afstandsverklaring;Déclaration de renonciation
+Afstand bijstand advocaat;Renonciation à l'assistance d'un avocat
+Ondervraagde;La personne entendue
+volhardt en tekent op het origineel;persiste et signe l'original
+volhardt en tekent;persiste et signe
+die verklaart;qui déclare
+die op ondervraging verklaart;qui, interrogé(e), déclare
+Op mijn vraag, hebt u mijn verklaring voorgelezen;À ma demande, vous m'avez relu ma déclaration.
+Op mijn vraag heeft u mijn verklaring voorgelezen;À ma demande, vous m'avez relu ma déclaration.
+Ik wens er niets aan toe te voegen of te verbeteren;Je ne souhaite rien y ajouter ni corriger.
+Ik neem er kennis van dat ik kosteloos een kopie van de tekst van mijn verhoor kan verkrijgen;Je prends acte du fait que je peux obtenir gratuitement une copie du texte de mon audition.
+Ik wens hier gebruik van te maken;Je souhaite en faire usage.
+Ik wens hier geen gebruik van te maken;Je ne souhaite pas en faire usage.
+Ik wens mij uit te drukken in de Nederlandse taal;Je souhaite m'exprimer en néerlandais.
+Ik wens mij uit te drukken in de Franse taal;Je souhaite m'exprimer en français.
+Ik wens mij geen benadeelde persoon te verklaren;Je ne souhaite pas me déclarer personne lésée.
+Ik wens mij benadeelde persoon te verklaren;Je souhaite me déclarer personne lésée.
+Verder kan ik niets verklaren;Je n'ai rien d'autre à déclarer.
+Heden wens ik het volgende te verklaren;Aujourd'hui, je souhaite déclarer ce qui suit :
+De fouille is negatief;La fouille est négative.
+De fouille is positief;La fouille est positive.
+# mentions remplacées aussi au milieu des phrases
+opzettelijke slagen en/of verwondingen;coups et/ou blessures volontaires;partout
+opzettelijke slagen en verwondingen;coups et blessures volontaires;partout
+intrafamiliaal geweld;violence intrafamiliale;partout
+persoonsgebonden materies;matières liées à la personne;partout
+PdK;PR;partout
+attest van klachtneerlegging;attestation de dépôt de plainte;partout
+benadeelde persoon;personne lésée;partout
+burgerlijke partij;partie civile;partout
+rechtsdag;date d'audience;partout
+seponering;classement sans suite;partout
+verhalen dat;relatons que;partout
+brengen ter kennis;portons à la connaissance;partout
+geven betrokkene kennis dat;informons l'intéressé que;partout
+wonende te;domicilié(e) à;partout
+a.h.v.;au moyen de;partout
+verhoor wordt beëindigd op;l'audition prend fin le;partout
+verhoor cat.;audition cat.;partout
+verhalen:;relatons :;partout
+meerderjarig verdachte;suspect majeur;partout
+minderjarig verdachte;suspect mineur;partout

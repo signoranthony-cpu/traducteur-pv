@@ -1,5 +1,22 @@
 # Historique
 
+## 0.14
+- Rubriques en capitales traduites (GEZINSSITUATIE, INLICHTINGEN, VRIJHEIDSBEROVING…) :
+  un mot en capitales n'est plus pris d'office pour un nom. Décision par lexique NL/FR
+  (mots courants et mots composés) et par les noms relevés dans le document (« VERSTRAETEN
+  Jan » -> VERSTRAETEN reste un nom partout) ; valeur d'un intitulé « Naam : » jamais traduite.
+- Numéros protégés (registre national, téléphones, n° de PV, plaques), adresses web et
+  e-mail jamais traduites ; un long nombre altéré par le modèle est remis à l'identique.
+- Lignes à plusieurs intitulés (« Nationaliteit: Belg Beroep: Burgerlijke stand: ongehuwd »)
+  traduites intitulé par intitulé.
+- Passages déjà dans la langue cible (signalement en français dans un PV néerlandais) laissés
+  tels quels, même en capitales.
+- Mémoire : rubriques et formules des PV (Salduz, « persiste et signe », « Relatons que »,
+  « coups et/ou blessures volontaires », attestation de dépôt de plainte…).
+- OCR : traits de cadre lus comme « [ ( | » retirés ; taille du texte estimée par morceau
+  (titres encadrés moins grands) ; « PRO JUSTITIA » corrigé.
+- Correctif : erreur d'arrondi de PyMuPDF lors de l'ajustement du texte.
+
 ## 0.13
 - Paquet complet avec modèles, téléchargeable sur signor.be/traducteur-pv.
 - Installation des modèles : miroir signor.be (modèles déjà convertis, vérifiés par empreinte

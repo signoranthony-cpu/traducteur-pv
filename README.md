@@ -207,3 +207,5 @@ Conception et développement : **Anthony Signor**.
   Tesseract (Apache-2.0) / tesserocr (MIT) / tessdata_fast (Apache-2.0), OnnxTR / docTR
   (Apache-2.0), ONNX Runtime (MIT), OpenCV (Apache-2.0).
 - Modèles Opus-MT / Tatoeba-MT : CC-BY 4.0 (Helsinki-NLP).
+- Listes de mots `app/pvtrad/lexique/` : extraites de [wordfreq](https://github.com/rspeer/wordfreq),
+  CC-BY-SA 4.0.

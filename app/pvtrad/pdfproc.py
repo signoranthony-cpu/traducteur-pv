@@ -624,13 +624,22 @@ def write_unit(page, u: Unit, others):
         wide = fitz.Rect(cx - half, base.y0, cx + half, base.y1)
         candidates = [(base, 1), (wide, 1), (wide, 0.5)]
     for rect, scale_low in candidates:
-        spare, scale = page.insert_htmlbox(rect, content, css=css, scale_low=scale_low)
+        spare, scale = _htmlbox(page, rect, content, css, scale_low)
         if spare >= 0:
             return scale
     # dernier recours : réduction forte dans la zone élargie
     rect = fitz.Rect(base.x0, base.y0, right, bottom)
-    spare, scale = page.insert_htmlbox(rect, content, css=css, scale_low=0)
+    spare, scale = _htmlbox(page, rect, content, css, 0)
     return scale
+
+
+def _htmlbox(page, rect, content, css, scale_low):
+    """insert_htmlbox, en contournant une erreur d'arrondi de PyMuPDF
+    (« assert scale >= scale_low » avec scale = 0.8999999…)."""
+    try:
+        return page.insert_htmlbox(rect, content, css=css, scale_low=scale_low)
+    except AssertionError:
+        return page.insert_htmlbox(rect, content, css=css, scale_low=max(0, scale_low - 0.01))
 
 
 UNCHANGED_NOTE = {
@@ -746,6 +755,8 @@ def translate_pdf(src_path, out_dir, make_translator, direction="auto",
 
     progress(0.42, f"Chargement du modèle {direction.upper()}…")
     translator = make_translator(direction)
+    if hasattr(translator, "learn_names"):
+        translator.learn_names([u.text for us in pages_units for u in us], reset=True)
 
     # Traduction page par page (lot par page : bon compromis vitesse / suivi)
     for pno, units in enumerate(pages_units):

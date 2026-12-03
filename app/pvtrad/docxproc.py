@@ -167,6 +167,8 @@ def translate_docx(src_path, out_dir, make_translator, direction="auto", highlig
 
     progress(0.05, f"Chargement du modèle {direction.upper()}…")
     tr = make_translator(direction)
+    if hasattr(tr, "learn_names"):
+        tr.learn_names([line for it in todo for line in it.text.split("\n")], reset=True)
 
     # textes à traduire : intitulé et suite séparément quand il y a un intitulé
     texts = []

@@ -128,8 +128,8 @@ def should_skip(text: str) -> bool:
     t = text.strip()
     if not _LETTER.search(t):
         return True                                   # chiffres, ponctuation, dates
-    if "@" in t or t.lower().startswith(("http", "www.")):
-        return True
+    if len(t.split()) == 1 and ("@" in t or t.lower().startswith(("http", "www."))):
+        return True                                   # adresse e-mail ou web seule
     if re.fullmatch(r"(?:B-|BE-)?\d{4}\s+[A-ZÀ-Þ][\w'’ -]{1,40}", t):
         return True                                   # « 8020 Oostkamp » : code postal + localité
     words = t.split()

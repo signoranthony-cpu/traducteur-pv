@@ -183,3 +183,53 @@ police judiciaire;gerechtelijke politie;partout
 officier de police judiciaire;officier van gerechtelijke politie;partout
 C.I.C.;Sv.;partout
 C.i.cr.;Sv.;partout
+# --- Rubriques et mentions des PV de police
+Situation familiale;Gezinssituatie
+Préjudice;Nadeel
+Antécédents;Antecedenten
+Auditions;Verhoren
+Audition;Verhoor
+Annexes;Bijlagen
+Fait;Feit
+Constatations;Vaststellingen
+Personne(s) concernée(s);Betrokkene(n)
+Personnes concernées;Betrokken personen
+Privation de liberté;Vrijheidsberoving
+Confirmation de la privation de liberté;Bevestiging van de vrijheidsberoving
+Fouille de sécurité;Veiligheidsfouille
+Fouille judiciaire;Gerechtelijke fouille
+Sur place;Ter plaatse
+Relation des faits;Relaas der feiten
+Signalement;Seining
+Transfert;Overbrenging
+Menottes;Handboeien
+Mise en liberté;Invrijheidstelling
+Procédure personne lésée;Procedure benadeelde persoon
+État civil;Burgerlijke staat
+Résidence légale;Wettelijke verblijfplaats
+Empreintes digitales;Vingerafdrukken
+Destinataire;Bestemmeling
+Nombre d'annexes;Aantal bijlagen
+Procès-verbal subséquent;Navolgend proces-verbaal
+Incapacité de travail;Arbeidsongeschiktheid
+Dont acte;Waarvan akte
+Sans suite;Zonder gevolg
+Quartier;Wijk
+Non;Neen
+Oui;Ja
+persiste et signe;volhardt en tekent
+qui déclare;die verklaart
+Je souhaite m'exprimer en français;Ik wens mij uit te drukken in de Franse taal.
+Je souhaite m'exprimer en néerlandais;Ik wens mij uit te drukken in de Nederlandse taal.
+La fouille est négative;De fouille is negatief.
+# mentions remplacées aussi au milieu des phrases
+coups et blessures volontaires;opzettelijke slagen en verwondingen;partout
+violences intrafamiliales;intrafamiliaal geweld;partout
+violence intrafamiliale;intrafamiliaal geweld;partout
+attestation de dépôt de plainte;attest van klachtneerlegging;partout
+classement sans suite;seponering;partout
+partie civile;burgerlijke partij;partout
+relatons que;verhalen dat;partout
+domicilié à;wonende te;partout
+domiciliée à;wonende te;partout
+relatons :;verhalen:;partout
