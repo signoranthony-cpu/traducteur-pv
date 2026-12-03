@@ -190,6 +190,16 @@ tests/             PV fictifs et tests sans modèle (traduction simulée)
 *.bat              lanceurs Windows
 ```
 
+## Publication des versions
+
+À chaque changement du numéro de version (`app/pvtrad/__init__.py`) envoyé sur `main`, le
+workflow `.github/workflows/publier.yml` construit sur GitHub le paquet Windows léger
+(Python portable, bibliothèques, OCR ; modèles de traduction téléchargés au premier
+démarrage) et le joint à la release de la version sous le nom `TraducteurPV.zip`, vers lequel
+pointe le bouton de téléchargement. Relance manuelle : onglet *Actions* › « Publier la
+version » › *Run workflow*. Le paquet complet (modèles inclus) est joint à la main, sous le nom
+`TraducteurPV-complet.zip`.
+
 ## Développement
 
 ```bash

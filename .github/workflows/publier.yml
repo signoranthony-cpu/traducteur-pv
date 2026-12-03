@@ -1,0 +1,75 @@
+# Construit le paquet Windows « léger » (Python portable, bibliothèques, OCR ; sans les
+# modèles de traduction, téléchargés au premier démarrage) et le joint à la release GitHub
+# de la version, sous le nom fixe TraducteurPV.zip : le bouton « Télécharger » du README
+# (releases/latest/download/TraducteurPV.zip) sert ainsi toujours la dernière version.
+#
+# Déclenchement : changement du numéro de version (app/pvtrad/__init__.py) sur main,
+# ou manuellement (onglet Actions > Publier la version > Run workflow).
+# Tag de la release : la version sans « -test » ni « .0 » final (0.19.0-test -> 0.19).
+name: Publier la version
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/pvtrad/__init__.py"
+      - ".github/workflows/publier.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier
+  cancel-in-progress: true
+
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Version et tag
+        id: v
+        run: |
+          VERSION=$(PYTHONPATH=app python -c 'import pvtrad; print(pvtrad.__version__)')
+          TAG=$(python -c "import re,sys; v=sys.argv[1].split('-')[0]; print(re.sub(r'\.0$', '', v))" "$VERSION")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION -> release $TAG"
+
+      - name: Paquet Windows (sans modèles de traduction)
+        run: |
+          python scripts/build_windows.py
+          ls -la dist
+
+      - name: Notes de version
+        run: |
+          python - <<'PY'
+          import re
+          txt = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## .*?\n(.*?)(?=^## |\Z)", txt, re.S | re.M)
+          notes = (m.group(1).strip() if m else "") + (
+              "\n\n**Installation** : télécharger `TraducteurPV.zip`, le décompresser, puis "
+              "double-cliquer sur « Traducteur PV.bat ». Rien à installer. Au premier démarrage, "
+              "les modèles de traduction sont téléchargés une seule fois.")
+          open("notes.md", "w", encoding="utf-8").write(notes)
+          PY
+
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/TraducteurPV.zip --clobber
+          else
+            gh release create "$TAG" dist/TraducteurPV.zip --target "$GITHUB_SHA" \
+              --title "Version ${TAG}" --notes-file notes.md --latest
+          fi
