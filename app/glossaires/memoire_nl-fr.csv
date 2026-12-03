@@ -1,0 +1,235 @@
+# Mémoire de traduction NÉERLANDAIS -> FRANÇAIS : expressions traduites de façon imposée,
+# sans passer par le modèle (intitulés de formulaires de police, mentions fixes…).
+# Format : expression source;traduction imposée[;partout]
+# - Sans 3e colonne : appliqué seulement quand l'expression forme TOUTE une zone, un
+#   intitulé suivi de « : » (« Gemeente : 8020 Oostkamp ») ou un élément d'une liste
+#   séparée par des tirets (« Vrouwelijk - gescheiden - Zonder beroep »).
+# - Avec « partout » : remplacé aussi au milieu des phrases (réservé aux termes sans ambiguïté).
+# Majuscules/minuscules indifférentes. Lignes commençant par # = commentaires.
+expression source;traduction imposée
+# --- Intitulés de PV
+Aard, plaats en tijdstip van de feiten;Nature, lieu et moment des faits
+Betrokken partijen;Parties concernées
+Verdachte;Suspect
+Slachtoffer;Victime
+Benadeelde;Personne lésée
+Getuige;Témoin
+Aangever;Déclarant
+Klager;Plaignant
+Datum en tijd;Date et heure
+Datum;Date
+Gemeente;Commune
+Straat;Rue
+Huisnummer;Numéro
+Kennisname van het feit door de politie;Prise de connaissance du fait par la police
+Aard vaststelling;Nature de la constatation
+Aangifte;Plainte
+Onthaal;Accueil
+Wijze van identificatie;Mode d'identification
+Niet nader bepaald;Non précisé
+Onbepaalde;Indéterminé
+Naam;Nom
+Voornaam;Prénom
+Voornamen;Prénoms
+Geboren op;Né(e) le
+Geboorteplaats;Lieu de naissance
+Nationaliteit;Nationalité
+Adres;Adresse
+Hoedanigheid;Qualité
+Beroep;Profession
+Telefoon;Téléphone
+Bijlage;Annexe
+Pagina;Page
+Onderwerp;Objet
+Voorwerp(en);Objet(s)
+Referenties;Références
+Opsteller;Rédacteur
+Verbalisant;Verbalisant
+# --- État civil, sexe, profession
+Vrouwelijk;Féminin
+Mannelijk;Masculin
+gescheiden;divorcé(e)
+gehuwd;marié(e)
+ongehuwd;célibataire
+alleenstaand;isolé(e)
+samenwonend;cohabitant(e)
+wettelijk samenwonend;cohabitant(e) légal(e)
+weduwe;veuve
+weduwnaar;veuf
+Zonder beroep;Sans profession
+Bediende;Employé(e)
+Arbeider;Ouvrier/ouvrière
+Werkloos;Sans emploi
+Gepensioneerd;Pensionné(e)
+Student;Étudiant(e)
+Zelfstandige;Indépendant(e)
+# --- Grades
+Inspecteur;Inspecteur
+Hoofdinspecteur;Inspecteur principal
+Eerste inspecteur;Premier inspecteur
+Commissaris;Commissaire
+Hoofdcommissaris;Commissaire divisionnaire
+# --- Qualifications fréquentes
+Witwassen;Blanchiment
+Oplichting;Escroquerie
+Informaticabedrog;Fraude informatique
+Informaticavalsheid;Faux en informatique
+Diefstal;Vol
+Poging tot oplichting;Tentative d'escroquerie
+Inbreuk;Infraction
+# --- Termes remplacés partout (sans ambiguïté)
+nat. België;nationalité belge;partout
+RR nr.;n° RN;partout
+RR-nr.;n° RN;partout
+rijksregisternummer;numéro de registre national;partout
+procureur des Konings;procureur du Roi;partout
+onderzoeksrechter;juge d'instruction;partout
+Wetboek van strafvordering;Code d'instruction criminelle;partout
+Strafwetboek;Code pénal;partout
+Lokale Politie;Police locale;partout
+Federale Gerechtelijke Politie;Police judiciaire fédérale;partout
+PRO JUSTITIA;PRO JUSTITIA;partout
+# --- Formules et intitulés relevés dans les dossiers
+Voor eensluidend verklaard afschrift;Copie certifiée conforme
+Voor eensluidend afschrift;Copie certifiée conforme
+Aanvankelijk pv nr.;PV initial n°
+Aanvankelijk proces-verbaal;Procès-verbal initial
+Overgemaakt aan;Transmis à
+Feiten;Faits
+Modus operandi;Modus operandi
+Onbekend(e);Inconnu(e)
+Onbekend;Inconnu
+Onbekende;Inconnu(e)
+statuut benadeelde persoon;statut de personne lésée
+Verklaring benadeelde persoon;Déclaration de personne lésée
+Mijn identiteit;Mon identité
+Plaats en datum geboorte;Lieu et date de naissance
+Plaats en datum van geboorte;Lieu et date de naissance
+Geboortedatum;Date de naissance
+Ondernemingsnummer;Numéro d'entreprise
+Inlichtingen;Renseignements
+Gerechtelijk arrondissement;Arrondissement judiciaire
+brengen het volgende ter kennis aan uw ambt;portons ce qui suit à la connaissance de votre office;partout
+breng het volgende ter kennis aan uw ambt;porte ce qui suit à la connaissance de votre office;partout
+brengen ter kennis van uw ambt;portons à la connaissance de votre office;partout
+Na voorlezing;Après lecture;partout
+volhardt in zijn verklaringen;persiste dans ses déclarations;partout
+volhardt in haar verklaringen;persiste dans ses déclarations;partout
+# --- Grades (aussi au milieu des phrases)
+Opsteller;Rédacteur;partout
+Hoofdinspecteur van politie;Inspecteur principal de police;partout
+Inspecteur van politie;Inspecteur de police;partout
+# --- Provinces et villes (noms français usuels)
+West-Vlaanderen;Flandre occidentale;partout
+Oost-Vlaanderen;Flandre orientale;partout
+Vlaams-Brabant;Brabant flamand;partout
+Waals-Brabant;Brabant wallon;partout
+Henegouwen;Hainaut;partout
+Luik;Liège;partout
+Namen;Namur;partout
+Brussel;Bruxelles;partout
+Antwerpen;Anvers;partout
+Limburg;Limbourg;partout
+Brugge;Bruges;partout
+Gent;Gand;partout
+Leuven;Louvain;partout
+Mechelen;Malines;partout
+Kortrijk;Courtrai;partout
+Ieper;Ypres;partout
+Bergen;Mons;partout
+Doornik;Tournai;partout
+Aarlen;Arlon;partout
+Nijvel;Nivelles;partout
+België;Belgique;partout
+Nederland;Pays-Bas;partout
+Frankrijk;France;partout
+Duitsland;Allemagne;partout
+# --- Nouveau Code pénal (terminologie de la version française officielle de la COL 02/2026)
+nieuwe Strafwetboek;nouveau Code pénal;partout
+nieuw Strafwetboek;nouveau Code pénal;partout
+Strafwetboek van 1867;Code pénal de 1867;partout
+College van procureurs-generaal;Collège des procureurs généraux;partout
+strafuitsluitende verschoningsgrond;cause d'excuse absolutoire;partout
+strafuitsluitende verschoningsgronden;causes d'excuse absolutoires;partout
+strafverminderende verschoningsgrond;cause d'excuse atténuante;partout
+strafverminderende verschoningsgronden;causes d'excuse atténuantes;partout
+verschoningsgronden;causes d'excuse;partout
+verschoningsgrond;cause d'excuse;partout
+schuldontheffingsgronden;causes d'exemption de culpabilité;partout
+schuldontheffingsgrond;cause d'exemption de culpabilité;partout
+gronden van niet-toerekeningsvatbaarheid;causes de non-imputabilité;partout
+gronden van niettoerekeningsvatbaarheid;causes de non-imputabilité;partout
+niet-toerekeningsvatbaarheid;non-imputabilité;partout
+rechtvaardigingsgronden;causes de justification;partout
+rechtvaardigingsgrond;cause de justification;partout
+vrijwillige terugtred;désistement volontaire;partout
+strafbare poging;tentative punissable;partout
+strafbare deelneming;participation punissable;partout
+daderschap en deelneming;qualité d'auteur et participation;partout
+dader van het misdrijf;auteur de l'infraction;partout
+proeftijd;délai d'épreuve;partout
+opschorting van de uitspraak van de veroordeling;suspension du prononcé de la condamnation;partout
+opschorting van de uitspraak;suspension du prononcé;partout
+probatieopschorting;suspension probatoire;partout
+probatie-opschorting;suspension probatoire;partout
+probatieuitstel;sursis probatoire;partout
+probatie-uitstel;sursis probatoire;partout
+(probatie)uitstel;sursis (probatoire);partout
+(probatie)opschorting;suspension (probatoire);partout
+correctionalisering;correctionnalisation;partout
+gecorrectionaliseerde misdaad;crime correctionnalisé;partout
+correctionele hoofdgevangenisstraf;emprisonnement correctionnel principal;partout
+hoofdgevangenisstraf;emprisonnement principal;partout
+vervangende gevangenisstraf;emprisonnement subsidiaire;partout
+straffenschaal;échelle des peines;partout
+strafniveau;niveau de peine;partout
+eendaadse samenloop;concours idéal;partout
+meerdaadse samenloop;concours matériel;partout
+wettelijke herhaling;récidive légale;partout
+bijzondere herhaling;récidive spéciale;partout
+Herhaling;Récidive
+beveiligingsmaatregel;mesure de sûreté;partout
+beveiligingsmaatregelen;mesures de sûreté;partout
+verbeurdverklaring;confiscation;partout
+inonderzoekstelling;inculpation;partout
+onderzoeksgerecht;juridiction d'instruction;partout
+feitenrechter;juge du fond;partout
+doding en integriteitsaantasting in het wegverkeer;homicide routier et atteinte à l'intégrité dans la circulation;partout
+verval van het recht tot sturen;déchéance du droit de conduire;partout
+Memorie van toelichting;Exposé des motifs;partout
+panacheren;panachage;partout
+Parl.St. Kamer;Doc. parl., Chambre;partout
+Parl. St. Kamer;Doc. parl., Chambre;partout
+WPW;loi relative à la police de la circulation routière;partout
+Sv.;C.i.cr.;partout
+Sw.;C. pén.;partout
+Economische misdrijven;Les infractions économiques
+# --- Juridictions et institutions
+Hof van Cassatie;Cour de cassation;partout
+Grondwettelijk Hof;Cour constitutionnelle;partout
+Raad van State;Conseil d'État;partout
+Europees Hof voor de Rechten van de Mens;Cour européenne des droits de l'homme;partout
+Europees Hof van de Rechten van de Mens;Cour européenne des droits de l'homme;partout
+Hof van Justitie van de Europese Unie;Cour de justice de l'Union européenne;partout
+Hof van beroep;cour d'appel;partout
+Hoven van beroep;cours d'appel;partout
+Hof van assisen;cour d'assises;partout
+Rechtbank van eerste aanleg;tribunal de première instance;partout
+correctionele rechtbank;tribunal correctionnel;partout
+politierechtbank;tribunal de police;partout
+jeugdrechtbank;tribunal de la jeunesse;partout
+raadkamer;chambre du conseil;partout
+kamer van inbeschuldigingstelling;chambre des mises en accusation;partout
+Openbaar Ministerie;ministère public;partout
+federaal parket;parquet fédéral;partout
+federale procureur;procureur fédéral;partout
+procureur-generaal;procureur général;partout
+procureurs-generaal;procureurs généraux;partout
+arbeidsauditeur;auditeur du travail;partout
+Belgisch Staatsblad;Moniteur belge;partout
+Wetboek van Strafvordering;Code d'instruction criminelle;partout
+ambtshalve politioneel onderzoek;enquête policière d'office;partout
+vereenvoudigd proces-verbaal;procès-verbal simplifié;partout
+gerechtelijke politie;police judiciaire;partout
+officier van gerechtelijke politie;officier de police judiciaire;partout
+op vordering van;sur réquisition de;partout

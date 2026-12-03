@@ -1,0 +1,116 @@
+TRADUCTEUR PV - FR <> NL - version test 0.12
+===========================================
+
+Traduction automatique, 100 % locale, du français vers le néerlandais et du néerlandais
+vers le français :
+  - de documents PDF (PV, pièces de procédure, y compris scannés), mise en page conservée ;
+  - de documents Word (.docx), mise en forme conservée ;
+  - de texte libre (onglet « Texte », comme un traducteur en ligne).
+Aucun document n'est envoyé sur Internet. Rien n'est installé sur le PC : tout se trouve
+dans ce dossier. Moteur de traduction : Opus-MT (Université d'Helsinki).
+
+AVERTISSEMENT
+-------------
+Traduction automatique destinée à la COMPRÉHENSION d'un document. Elle ne remplace pas
+une traduction par un traducteur juré. Chaque document traduit porte une mention en ce sens.
+
+1. MISE EN PLACE (une seule fois)
+---------------------------------
+Les modèles de traduction (2 x ~300 Mo) s'ajoutent une fois, sur un PC qui a accès à
+Internet (par ex. un PC personnel) :
+a) Décompresser le zip dans un dossier.
+b) Double-cliquer sur « Installer les modeles.bat » (rien n'est installé sur le PC, tout est
+   écrit dans le dossier).
+c) Copier ensuite le dossier COMPLET (clé USB, partage réseau) sur les PC du parquet :
+   il fonctionne directement, sans Internet.
+
+Téléchargement manuel si nécessaire :
+   FR->NL : https://object.pouta.csc.fi/Tatoeba-MT-models/fra-nld/opus-2021-02-18.zip
+            -> modeles\telechargements\fr-nl\
+   NL->FR : https://object.pouta.csc.fi/Tatoeba-MT-models/nld-fra/opus-2021-02-18.zip
+            -> modeles\telechargements\nl-fr\
+   (les deux fichiers portent le même nom : ne pas les mélanger), puis lancer
+   « Installer les modeles.bat » pour les préparer.
+
+2. UTILISATION
+--------------
+Double-cliquer sur « Traducteur PV.bat » (ou glisser des PDF / .docx sur ce fichier).
+
+Onglet « Documents » : ajouter des PDF ou des .docx (ou un dossier), choisir le sens
+(la détection automatique suffit en général), cliquer sur « Traduire ».
+Résultats, par défaut dans un sous-dossier « traductions » à côté de chaque document :
+    NOM_NL.pdf / NOM_NL.docx      le document traduit (ou _FR)
+    NOM_NL_rapport.txt            résumé + liste des passages à vérifier
+    NOM_FR-NL_bilingue.pdf        (option) original et traduction côte à côte
+
+Onglet « Texte » : coller ou taper le texte, Ctrl+Entrée pour traduire, bouton
+« Copier la traduction ». Les lignes à vérifier sont surlignées en jaune.
+
+Options :
+- « Surligner les passages à vérifier » : marque en jaune les passages suspects (nombre ou
+  date absent, jour de la semaine différent, négation possiblement perdue, traduction
+  anormalement courte ou longue, répétition). Ils figurent toujours dans le rapport.
+- « Version bilingue » : PDF original et traduction côte à côte.
+- « Refaire l'OCR... » : voir ci-dessous.
+
+3. CE QUE FAIT LE PROGRAMME
+---------------------------
+- Dossiers mixtes FR/NL : les pages et passages déjà dans la langue cible sont laissés tels
+  quels (mention grise en haut de la page).
+- PDF scannés : lecture par reconnaissance de texte (OCR) locale, en deux temps :
+  Tesseract lit chaque page en quelques secondes ; si la lecture est jugée médiocre
+  (police difficile, fond gris, impression de carte d'identité…), la page est relue par un
+  second OCR plus lent mais plus précis (OnnxTR). Le rapport indique les pages concernées.
+  Les pages blanches (versos) sont ignorées. Si le PDF contient déjà du
+  texte reconnu (PDF « océrisé »), ce texte est réutilisé, sauf s'il est de mauvaise
+  qualité. Les zones illisibles (photos, captures d'écran, texte tourné, manuscrit) sont
+  laissées intactes.
+- Intitulés de formulaire de police (Verdachte, Slachtoffer, nat. België, RR nr.,
+  Aard vaststelling...) : traduction fixe tirée de la mémoire de traduction.
+- Noms de rue, localités, NOMS en capitales et prénoms qui les suivent : recopiés tels
+  quels. Autres noms propres à protéger : fichier noms_proteges.txt (voir point 5).
+- Mentions d'identité (une par ligne dans les PV) : traitées ligne par ligne.
+
+4. LIMITES
+----------
+- Opus-MT traduit phrase par phrase : le style est parfois maladroit, les pronoms et le genre
+  peuvent varier. Il est en revanche fidèle aux faits dans la grande majorité des cas.
+- L'OCR peut se tromper, surtout sur les chiffres (références, numéros, dates) : comparer
+  avec l'original (version bilingue).
+- PDF : la police d'origine est remplacée par une police standard ; certaines zones serrées
+  sont écrites en plus petit.
+- Word : chaque paragraphe reprend la mise en forme de son début (un intitulé en gras
+  « Déclaration : » est conservé ; un mot en gras au milieu d'une phrase ne l'est pas).
+  L'ancien format .doc n'est pas pris en charge (l'enregistrer en .docx dans Word).
+
+5. ADAPTER LA TERMINOLOGIE
+--------------------------
+Dossier app\glossaires\ (fichiers modifiables avec le Bloc-notes, encodage UTF-8) :
+- memoire_nl-fr.csv / memoire_fr-nl.csv : expressions traduites de façon imposée
+  (intitulés de formulaire, état civil, grades, qualifications, terminologie du nouveau
+  Code pénal tirée des versions officielles FR/NL de la COL 02/2026...). Le mode d'emploi est en
+  tête de chaque fichier. C'est le moyen le plus efficace d'améliorer la traduction.
+- corrections_nl-fr.csv / corrections_fr-nl.csv : corrections appliquées après traduction.
+- noms_proteges.txt : noms propres recopiés tels quels partout (zones de police,
+  communes, sociétés… ex. Het Houtsche).
+- ne_pas_traduire.txt : zones laissées telles quelles (ex. PRO JUSTITIA).
+
+6. DÉSINSTALLATION
+------------------
+Supprimer le dossier. Aucune autre trace sur le PC.
+
+7. COMPOSANTS ET LICENCES
+-------------------------
+- Python 3.12 (python-build-standalone) - licence PSF
+- PyMuPDF / MuPDF - licence AGPL-3.0 (usage interne ; en cas de diffusion à des
+  tiers, le code source de l'outil doit être mis à disposition)
+- CTranslate2 - MIT ; SentencePiece - Apache-2.0 ; NumPy - BSD ; PyYAML - MIT
+- python-docx - MIT ; lxml - BSD
+- Modèles Opus-MT / Tatoeba-MT, Helsinki-NLP (Université d'Helsinki) - CC-BY 4.0
+- OCR : Tesseract 5 (Apache-2.0) via tesserocr (MIT), Leptonica (BSD-2), modèles
+  tessdata_fast français et néerlandais (Apache-2.0) ; Pillow - MIT-CMU
+- OCR précis : OnnxTR / docTR (Mindee, F. Dittrich) et ONNX Runtime - Apache-2.0 / MIT ;
+  OpenCV - Apache-2.0 ; SciPy - BSD ; pypdfium2 - Apache-2.0/BSD
+
+En cas de problème : le fichier erreurs.log (créé dans ce dossier) contient le détail
+technique des erreurs.

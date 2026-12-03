@@ -1,0 +1,6 @@
+# Noms propres recopiés tels quels, où qu'ils apparaissent dans le texte (zones de police,
+# communes, sociétés, lieux-dits…). Une entrée par ligne, majuscules/minuscules indifférentes.
+# Les NOMS en capitales et le prénom qui les suit, les noms de rue (…straat, Rue …) et les
+# localités après « te » / « à » sont déjà protégés automatiquement.
+Het Houtsche
+Houtsche

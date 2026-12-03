@@ -1,0 +1,5 @@
+# Segments laissés tels quels s'ils constituent à eux seuls une zone ou une phrase
+# (une entrée par ligne, majuscules/minuscules indifférentes).
+PRO JUSTITIA
+Pro Justitia
+Salduz

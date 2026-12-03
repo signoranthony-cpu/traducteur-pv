@@ -1,0 +1,16 @@
+# Corrections appliquées automatiquement au texte TRADUIT (néerlandais -> français).
+# Une ligne par règle : terme produit par le modèle;terme correct
+# - La recherche ignore les majuscules/minuscules et ne remplace que des mots entiers.
+# - Les règles les plus longues sont appliquées en premier.
+# - Les lignes commençant par # sont des commentaires.
+# Attention aux faux amis : « parket » peut être traduit par « plancher » ; ne pas ajouter
+# de règle générale (un PV peut réellement parler d'un plancher), vérifier à la relecture.
+terme produit par le modèle;terme correct
+procureur du roi;procureur du Roi
+procureurs du roi;procureurs du Roi
+juge d'enquête;juge d'instruction
+juge enquêteur;juge d'instruction
+juge de recherche;juge d'instruction
+Code de procédure pénale;Code d'instruction criminelle
+Code de procédure criminelle;Code d'instruction criminelle
+bureau du procureur;parquet

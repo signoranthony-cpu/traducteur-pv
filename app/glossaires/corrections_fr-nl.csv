@@ -1,0 +1,16 @@
+# Corrections appliquées automatiquement au texte TRADUIT (français -> néerlandais).
+# Une ligne par règle : terme produit par le modèle;terme correct
+# - La recherche ignore les majuscules/minuscules et ne remplace que des mots entiers.
+# - Les règles les plus longues sont appliquées en premier.
+# - Les lignes commençant par # sont des commentaires.
+# Objectif principal : remplacer la terminologie des Pays-Bas par la terminologie belge.
+terme produit par le modèle;terme correct
+officier van justitie;procureur des Konings
+officieren van justitie;procureurs des Konings
+procureur van de Koning;procureur des Konings
+procureur van de koning;procureur des Konings
+koninklijke procureur;procureur des Konings
+rechter-commissaris;onderzoeksrechter
+rechter-commissarissen;onderzoeksrechters
+onderzoeksmagistraat;onderzoeksrechter
+Wetboek van Strafvordering;Wetboek van strafvordering

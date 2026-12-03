@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+dist/
+tests/data/
+traductions/
+erreurs.log
+# modèles (téléchargés / générés)
+modeles/fr-nl/
+modeles/nl-fr/
+modeles/telechargements/*/*.zip
+modeles/ocr/tessdata/*.traineddata
+modeles/ocr/onnxtr/*.onnx
+# environnement Python embarqué
+python/

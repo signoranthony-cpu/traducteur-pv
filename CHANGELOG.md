@@ -1,0 +1,47 @@
+# Historique
+
+## 0.12
+- Détection des colonnes (documents bilingues NL | FR, texte justifié « mot par mot ») :
+  paragraphes reconstitués par colonne ; colonne déjà dans la langue cible laissée intacte.
+- Mémoire : juridictions et institutions (Hof van Cassatie, raadkamer, Openbaar Ministerie…).
+
+## 0.11
+- Terminologie du nouveau Code pénal (versions officielles FR/NL de la COL 02/2026).
+- Titres de structure (Chapitre 1er, Section 1re…), sommaires avec pointillés, numéros de
+  note, montants « 2.080.000 » conservés.
+- Moins de fausses alertes (préfixes niet-/non-, répétitions normales d'un texte juridique).
+- Taille des PDF produits : polices fusionnées (41 Mo -> 1,3 Mo sur 70 pages).
+
+## 0.10
+- Noms propres protégés (majuscule en cours de phrase, localité avant une date, après un
+  code postal) ; noms usuels des villes et provinces (Brugge -> Bruges…) ; formules de PV.
+
+## 0.9
+- OCR hybride : Tesseract, puis OnnxTR si la lecture est médiocre ; détection des pages
+  blanches corrigée.
+
+## 0.8
+- OCR Tesseract (≈ 10× plus rapide) ; pages blanches ignorées ; textes tournés écartés.
+
+## 0.7
+- Opus-MT seul (NLLB retiré) ; lignes d'identité non fusionnées ; prénoms protégés ;
+  `noms_proteges.txt` ; plusieurs intitulés par ligne ; masquage complet sur les scans.
+
+## 0.6
+- Moteur NLLB-200 en option (retiré en 0.7 : inventions sur les segments courts).
+
+## 0.5
+- TranslateGemma retiré ; onglet Texte ; documents Word ; langue par zone ; mémoire de
+  traduction des intitulés ; protection des noms de rue ; contrôles des dates et des jours.
+
+## 0.4
+- Réutilisation de la couche OCR existante des PDF océrisés.
+
+## 0.3
+- Moteur TranslateGemma (llama.cpp) en option (retiré en 0.5 : trop lent, faits modifiés).
+
+## 0.2
+- OCR des pages scannées (OnnxTR).
+
+## 0.1
+- Première version : PDF natifs, Opus-MT, mise en page conservée, rapport, version bilingue.

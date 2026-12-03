@@ -1,0 +1,185 @@
+# Mémoire de traduction FRANÇAIS -> NÉERLANDAIS : expressions traduites de façon imposée,
+# sans passer par le modèle (intitulés de formulaires de police, mentions fixes…).
+# Format : expression source;traduction imposée[;partout]
+# - Sans 3e colonne : appliqué seulement quand l'expression forme TOUTE une zone, un
+#   intitulé suivi de « : » ou un élément d'une liste séparée par des tirets.
+# - Avec « partout » : remplacé aussi au milieu des phrases (termes sans ambiguïté).
+# Majuscules/minuscules indifférentes. Lignes commençant par # = commentaires.
+expression source;traduction imposée
+# --- Intitulés de PV
+Nature, lieu et heure des faits;Aard, plaats en tijdstip van de feiten
+Nature, lieu et moment des faits;Aard, plaats en tijdstip van de feiten
+Parties concernées;Betrokken partijen
+Suspect;Verdachte
+Victime;Slachtoffer
+Personne lésée;Benadeelde
+Témoin;Getuige
+Déclarant;Aangever
+Plaignant;Klager
+Date et heure;Datum en tijd
+Date;Datum
+Commune;Gemeente
+Rue;Straat
+Nom;Naam
+Prénom;Voornaam
+Prénoms;Voornamen
+Né le;Geboren op
+Née le;Geboren op
+Né(e) le;Geboren op
+Lieu de naissance;Geboorteplaats
+Nationalité;Nationaliteit
+Adresse;Adres
+Qualité;Hoedanigheid
+Profession;Beroep
+Téléphone;Telefoon
+Annexe;Bijlage
+Page;Pagina
+Objet;Onderwerp
+Références;Referenties
+Rédacteur;Opsteller
+Mode d'identification;Wijze van identificatie
+Nature de la constatation;Aard vaststelling
+Plainte;Aangifte
+Accueil;Onthaal
+# --- État civil, sexe, profession
+Féminin;Vrouwelijk
+Masculin;Mannelijk
+divorcé;gescheiden
+divorcée;gescheiden
+marié;gehuwd
+mariée;gehuwd
+célibataire;ongehuwd
+cohabitant;samenwonend
+cohabitante;samenwonend
+veuve;weduwe
+veuf;weduwnaar
+Sans profession;Zonder beroep
+Employé;Bediende
+Employée;Bediende
+Ouvrier;Arbeider
+Ouvrière;Arbeidster
+Sans emploi;Werkloos
+# --- Grades
+Inspecteur;Inspecteur
+Inspecteur principal;Hoofdinspecteur
+Premier inspecteur;Eerste inspecteur
+Commissaire;Commissaris
+Commissaire divisionnaire;Hoofdcommissaris
+# --- Qualifications fréquentes
+Blanchiment;Witwassen
+Escroquerie;Oplichting
+Fraude informatique;Informaticabedrog
+Faux en informatique;Informaticavalsheid
+Vol;Diefstal
+Tentative d'escroquerie;Poging tot oplichting
+# --- Termes remplacés partout (sans ambiguïté)
+procureur du Roi;procureur des Konings;partout
+Parquet du Procureur du Roi;Parket van de Procureur des Konings;partout
+juge d'instruction;onderzoeksrechter;partout
+Code d'instruction criminelle;Wetboek van strafvordering;partout
+Code pénal;Strafwetboek;partout
+numéro de registre national;rijksregisternummer;partout
+Police locale;Lokale Politie;partout
+Police judiciaire fédérale;Federale Gerechtelijke Politie;partout
+PRO JUSTITIA;PRO JUSTITIA;partout
+# --- Formules et intitulés
+Copie certifiée conforme;Voor eensluidend verklaard afschrift
+Procès-verbal initial;Aanvankelijk proces-verbaal
+Transmis à;Overgemaakt aan
+Faits;Feiten
+Inconnu;Onbekend
+Inconnue;Onbekend
+Inconnu(e);Onbekend(e)
+Lieu et date de naissance;Plaats en datum van geboorte
+Date de naissance;Geboortedatum
+Numéro d'entreprise;Ondernemingsnummer
+Renseignements;Inlichtingen
+Arrondissement judiciaire;Gerechtelijk arrondissement
+Après lecture;Na voorlezing;partout
+persiste dans ses déclarations;volhardt in zijn verklaringen;partout
+Rédacteur;Opsteller;partout
+# --- Provinces et villes (noms néerlandais usuels)
+Flandre occidentale;West-Vlaanderen;partout
+Flandre orientale;Oost-Vlaanderen;partout
+Brabant flamand;Vlaams-Brabant;partout
+Brabant wallon;Waals-Brabant;partout
+Hainaut;Henegouwen;partout
+Liège;Luik;partout
+Namur;Namen;partout
+Bruxelles;Brussel;partout
+Anvers;Antwerpen;partout
+Limbourg;Limburg;partout
+Bruges;Brugge;partout
+Gand;Gent;partout
+Louvain;Leuven;partout
+Malines;Mechelen;partout
+Courtrai;Kortrijk;partout
+Ypres;Ieper;partout
+Mons;Bergen;partout
+Tournai;Doornik;partout
+Arlon;Aarlen;partout
+Nivelles;Nijvel;partout
+Belgique;België;partout
+Pays-Bas;Nederland;partout
+Allemagne;Duitsland;partout
+# --- Nouveau Code pénal (terminologie de la version néerlandaise officielle de la COL 02/2026)
+nouveau Code pénal;nieuwe Strafwetboek;partout
+Collège des procureurs généraux;College van procureurs-generaal;partout
+cause d'excuse absolutoire;strafuitsluitende verschoningsgrond;partout
+causes d'excuse absolutoires;strafuitsluitende verschoningsgronden;partout
+cause d'excuse atténuante;strafverminderende verschoningsgrond;partout
+causes d'excuse atténuantes;strafverminderende verschoningsgronden;partout
+causes d'excuse;verschoningsgronden;partout
+cause d'excuse;verschoningsgrond;partout
+causes d'exemption de culpabilité;schuldontheffingsgronden;partout
+causes de non-imputabilité;gronden van niet-toerekeningsvatbaarheid;partout
+non-imputabilité;niet-toerekeningsvatbaarheid;partout
+causes de justification;rechtvaardigingsgronden;partout
+cause de justification;rechtvaardigingsgrond;partout
+désistement volontaire;vrijwillige terugtred;partout
+tentative punissable;strafbare poging;partout
+participation punissable;strafbare deelneming;partout
+délai d'épreuve;proeftijd;partout
+suspension du prononcé;opschorting van de uitspraak;partout
+suspension probatoire;probatieopschorting;partout
+sursis probatoire;probatie-uitstel;partout
+correctionnalisation;correctionalisering;partout
+emprisonnement correctionnel principal;correctionele hoofdgevangenisstraf;partout
+échelle des peines;straffenschaal;partout
+niveau de peine;strafniveau;partout
+concours idéal;eendaadse samenloop;partout
+concours matériel;meerdaadse samenloop;partout
+récidive légale;wettelijke herhaling;partout
+mesure de sûreté;beveiligingsmaatregel;partout
+mesures de sûreté;beveiligingsmaatregelen;partout
+juridiction d'instruction;onderzoeksgerecht;partout
+juge du fond;feitenrechter;partout
+déchéance du droit de conduire;verval van het recht tot sturen;partout
+Exposé des motifs;Memorie van toelichting;partout
+panachage;panacheren;partout
+# --- Juridictions et institutions
+Cour de cassation;Hof van Cassatie;partout
+Cour constitutionnelle;Grondwettelijk Hof;partout
+Conseil d'État;Raad van State;partout
+Cour européenne des droits de l'homme;Europees Hof voor de Rechten van de Mens;partout
+cour d'appel;hof van beroep;partout
+cours d'appel;hoven van beroep;partout
+cour d'assises;hof van assisen;partout
+tribunal de première instance;rechtbank van eerste aanleg;partout
+tribunal correctionnel;correctionele rechtbank;partout
+tribunal de police;politierechtbank;partout
+chambre du conseil;raadkamer;partout
+chambre des mises en accusation;kamer van inbeschuldigingstelling;partout
+ministère public;openbaar ministerie;partout
+parquet fédéral;federaal parket;partout
+procureur fédéral;federale procureur;partout
+procureur général;procureur-generaal;partout
+procureurs généraux;procureurs-generaal;partout
+auditeur du travail;arbeidsauditeur;partout
+Moniteur belge;Belgisch Staatsblad;partout
+enquête policière d'office;ambtshalve politioneel onderzoek;partout
+procès-verbal simplifié;vereenvoudigd proces-verbaal;partout
+police judiciaire;gerechtelijke politie;partout
+officier de police judiciaire;officier van gerechtelijke politie;partout
+C.I.C.;Sv.;partout
+C.i.cr.;Sv.;partout
