@@ -14,6 +14,12 @@ import pymupdf as fitz
 
 from . import MODELS_DIR
 
+# Aucun accès réseau : les bibliothèques d'OCR ne doivent jamais tenter de télécharger
+# un modèle ni d'envoyer de télémétrie (les modèles sont fournis dans modeles\ocr).
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["DO_NOT_TRACK"] = "1"
+
 TESSDATA = os.path.join(MODELS_DIR, "ocr", "tessdata")
 LANGS = "nld+fra"
 DPI = 300
@@ -45,7 +51,6 @@ def _predictor():
     global _PRED
     if _PRED is None:
         import glob
-        os.environ.setdefault("HF_HUB_OFFLINE", "1")
         from onnxtr.models import fast_base, ocr_predictor, parseq
         det_path = glob.glob(os.path.join(ONNX_DIR, "*fast_base*.onnx"))[0]
         rec_path = glob.glob(os.path.join(ONNX_DIR, "parseq*.onnx"))[0]

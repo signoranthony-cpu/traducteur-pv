@@ -1,4 +1,4 @@
-# Traducteur PV — FR ⇄ NL, 100 % local
+# Traducteur PV — FR ⇄ NL, 100 % local, sans aucune donnée transmise
 
 Traduction automatique **français ⇄ néerlandais** de documents judiciaires (PV, pièces de
 procédure, circulaires) **sans aucune connexion Internet**, en conservant la mise en page.
@@ -7,6 +7,51 @@ administrateur, aucun document ne quitte le PC.
 
 > ⚠️ Traduction automatique destinée à la **compréhension** d'un document. Elle ne remplace
 > pas une traduction par un traducteur juré. Chaque document produit porte une mention en ce sens.
+
+## Confidentialité et protection des données
+
+L'outil a été conçu pour des pièces couvertes par le **secret de l'instruction** et le
+**secret professionnel**, et contenant des **données à caractère personnel** (suspects,
+victimes, témoins, numéros de registre national, comptes bancaires…). D'où un principe
+unique : **aucune donnée ne quitte le poste de travail.**
+
+| | Traducteur PV | Service de traduction en ligne |
+|---|---|---|
+| Où le document est traité | sur le PC de l'utilisateur, en mémoire | sur les serveurs du fournisseur |
+| Transmission à un tiers | **aucune** | oui (fournisseur, souvent hors UE) |
+| Sous-traitant au sens du RGPD | **aucun** | le fournisseur du service |
+| Conservation / réutilisation par un tiers | **impossible** | selon les conditions du service |
+| Connexion Internet nécessaire | **non** (sauf installation initiale des modèles) | oui |
+
+Concrètement :
+
+- **Traitement 100 % local.** Lecture du PDF/Word, reconnaissance de texte (OCR) et
+  traduction s'exécutent sur le processeur du PC. Aucun service distant, aucune API, aucun
+  compte, aucune télémétrie (les bibliothèques d'OCR sont forcées en mode hors ligne).
+- **Une seule étape réseau, sans aucun document** : `Installer les modeles.bat` télécharge
+  une fois les modèles de traduction publics (Université d'Helsinki). Elle peut être faite
+  sur un autre PC ; le dossier complet est ensuite copié sur les postes de travail, qui
+  n'ont plus jamais besoin d'Internet. Dans le code, seul `app/pvtrad/models.py` contient
+  un accès réseau ; il n'est appelé que par cette installation.
+- **Rien n'est installé ni écrit ailleurs.** L'outil est un dossier portable : pas
+  d'installation, pas de registre Windows, pas de service en arrière-plan. Les fichiers
+  produits (document traduit, rapport, version bilingue) sont écrits **à côté du document
+  source** (sous-dossier `traductions`) ou dans le dossier choisi par l'utilisateur, et
+  relèvent donc des mêmes règles de classement et d'accès que la pièce d'origine. Le
+  rapport cite les passages à vérifier : il contient des extraits du document.
+- **Code ouvert et vérifiable.** L'ensemble du traitement est lisible dans ce dépôt ; le
+  service informatique peut contrôler l'absence de flux sortants (par exemple en utilisant
+  l'outil sur un poste sans réseau).
+
+**Conséquences juridiques (à titre indicatif).** Parce qu'aucune donnée n'est communiquée
+à un tiers, l'outil **n'emporte pas de violation du secret professionnel ni du secret de
+l'instruction**, et **n'introduit ni transfert de données, ni sous-traitant, ni transfert
+hors de l'Union européenne** au sens du RGPD et des règles applicables aux autorités
+judiciaires (directive « police-justice » 2016/680, loi du 30 juillet 2018). Le traitement
+des données reste celui que l'autorité effectue déjà sur ses propres dossiers, avec ses
+propres moyens. L'usage de l'outil reste naturellement soumis aux règles internes de
+sécurité informatique de l'organisation (poste, droits d'accès, classement des fichiers
+produits).
 
 ## Fonctions
 
@@ -27,6 +72,64 @@ administrateur, aucun document ne quitte le PC.
 
 Moteur de traduction : [Opus-MT / Tatoeba-MT](https://github.com/Helsinki-NLP/Tatoeba-Challenge)
 (Université d'Helsinki) via [CTranslate2](https://github.com/OpenNMT/CTranslate2), int8, CPU.
+
+## Comment ça marche : le pipeline de traduction
+
+```mermaid
+flowchart TD
+    A[Document PDF ou Word] --> B{Type de page}
+    B -->|texte natif| D[Analyse de la mise en page]
+    B -->|scan avec couche OCR fiable| D
+    B -->|scan sans texte| C[OCR Tesseract]
+    C -->|lecture médiocre| C2[OCR précis OnnxTR]
+    C --> D
+    C2 --> D
+    B -->|page blanche| Z[Page laissée telle quelle]
+    D --> E[Langue par page, colonne et zone]
+    E -->|déjà dans la langue cible| Z
+    E --> F[Préparation des segments]
+    F --> G[Traduction Opus-MT, phrase par phrase]
+    G --> H[Remise en place et corrections]
+    H --> I[Contrôles qualité]
+    I --> J[Réécriture à la même place]
+    J --> K[Document traduit, rapport, version bilingue]
+```
+
+1. **Classement des pages.** Chaque page est classée : texte natif, scan déjà « océrisé »
+   (sa couche de texte est réutilisée si elle est de bonne qualité), scan à lire, page
+   blanche (ignorée).
+2. **Reconnaissance de texte (scans).** Tesseract lit la page en 1 à 2 secondes. Si la
+   qualité mesurée est insuffisante (police difficile, fond gris…), la page est relue par
+   OnnxTR, plus lent mais plus précis. Les lignes douteuses, les photos et les textes
+   tournés sont écartés et restent visibles tels quels.
+3. **Analyse de la mise en page.** Le texte est découpé en zones cohérentes : paragraphes,
+   cellules de tableau, lignes de formulaire, colonnes (documents bilingues NL | FR). Les
+   cadres et traits du document servent de limites.
+4. **Langue.** La langue est déterminée pour le document, puis par page, par colonne et par
+   zone : ce qui est déjà dans la langue cible n'est pas touché (dossiers mixtes).
+5. **Préparation.** Avant le modèle :
+   - les expressions connues sont remplacées par leur traduction imposée (**mémoire de
+     traduction** : intitulés de PV, état civil, grades, juridictions, nouveau Code pénal…) ;
+   - les **noms propres** (personnes, rues, localités, sociétés), les montants et les
+     références sont protégés par des marqueurs que le modèle recopie sans les toucher ;
+   - les titres (« Hoofdstuk 3. » → « Chapitre 3. »), sommaires et numéros de note sont
+     traités à part.
+6. **Traduction.** Opus-MT (réseau de neurones de traduction, ~300 Mo par sens) traduit
+   phrase par phrase, en lot, sur le processeur.
+7. **Remise en place.** Les marqueurs sont remplacés par les noms et expressions d'origine,
+   puis les corrections de terminologie belge sont appliquées (ex. « officier van justitie »
+   → « procureur des Konings »).
+8. **Contrôles.** Chaque passage est comparé à l'original : nombres et dates, jour de la
+   semaine, négations, longueur anormale (omission), répétitions. Les passages suspects
+   sont listés dans le rapport (et surlignés en option).
+9. **Réécriture.** Le texte d'origine est effacé sans toucher aux traits, cadres, images et
+   cachets ; la traduction est écrite dans la même zone, en réduisant la police si
+   nécessaire. Chaque page porte la mention « traduction automatique non officielle ».
+10. **Sorties.** Document traduit, rapport de traduction, et en option version bilingue
+    (original et traduction côte à côte).
+
+Pour un document Word, les étapes 4 à 8 s'appliquent paragraphe par paragraphe et la
+traduction reprend la mise en forme du paragraphe d'origine.
 
 ## Utilisation (utilisateur final)
 
