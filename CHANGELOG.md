@@ -1,5 +1,13 @@
 # Historique
 
+## 0.21
+- Téléchargement des modèles suivi en détail dans la barre d'état : élément en cours, Mo reçus
+  sur le total, pourcentage, Mo restants, débit et temps restant estimé (barre de progression
+  réelle, y compris via le proxy Windows).
+- Fin de traduction : petite fenêtre « Traduction terminée » avec « Ouvrir le dossier »
+  (et « Ouvrir la traduction » pour un seul document), nombre de passages à relire et
+  documents en erreur.
+
 ## 0.20.1
 - Taille annoncée de l'OCR précis corrigée (environ 200 Mo) ; extension nettoyée.
 - Paquet léger : environ 120 Mo (contre 340 Mo en 0.19).

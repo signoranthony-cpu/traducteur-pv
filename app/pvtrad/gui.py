@@ -947,6 +947,8 @@ class App(tk.Tk):
         self.progress.config(mode="indeterminate")
         self.progress.pack(fill="x", side="top")
         self.progress.start(15)
+        self.dl_state = {}
+        models.PROGRESS_HOOK = lambda label, done, total: self.q.put(("dl", (label, done, total)))
 
         def job():
             ok = False
@@ -959,6 +961,83 @@ class App(tk.Tk):
 
         self.worker = threading.Thread(target=job, daemon=True)
         self.worker.start()
+
+    def _show_download(self, label, done, total):
+        """Barre d'état : Mo reçus / total, Mo restants, débit et temps restant estimé."""
+        import time
+        now = time.time()
+        st = self.dl_state
+        if st.get("label") != label or done < st.get("done", 0):
+            st.clear()
+            st.update(label=label, t0=now, d0=done)
+        st["done"] = done
+        mb = lambda b: f"{b / 1e6:.0f}"  # noqa: E731
+        elapsed = now - st["t0"]
+        speed = (done - st["d0"]) / elapsed if elapsed > 1 else 0
+        what = self.t(label) if label else self.t("modèles")
+        if total > 0:
+            if self.progress.cget("mode") != "determinate":
+                self.progress.stop()
+                self.progress.config(mode="determinate")
+            self.progress.config(value=int(done / total * 1000))
+            rest = max(0, total - done)
+            txt = self.t("Téléchargement — {what} : {done} Mo sur {total} Mo ({pct} %) · reste {rest} Mo",
+                         what=what, done=mb(done), total=mb(total), pct=int(done * 100 / total), rest=mb(rest))
+            if speed > 0 and rest > 0:
+                eta = int(rest / speed)
+                txt += self.t(" · {speed} Mo/s · environ {eta}", speed=f"{speed / 1e6:.1f}".replace(".", ","),
+                              eta=(f"{eta // 60} min {eta % 60:02d} s" if eta >= 60 else f"{eta} s"))
+        else:
+            txt = self.t("Téléchargement — {what} : {done} Mo reçus", what=what, done=mb(done))
+        self.status.config(text=txt)
+
+    # ------------------------------------------------------------------ fin de traduction
+    def _done_dialog(self, docs):
+        """Petite fenêtre à la fin : ouvrir le dossier des traductions (ou la traduction)."""
+        ok = [d for d in docs if d.tag in ("done", "warn") and d.translation]
+        if not ok:
+            return
+        w = tk.Toplevel(self, bg=PANEL)
+        w.title("Traducteur PV")
+        w.transient(self)
+        w.resizable(False, False)
+        box = tk.Frame(w, bg=PANEL)
+        box.pack(fill="both", expand=True, padx=22, pady=18)
+        tk.Label(box, text=self.t("Traduction terminée"), bg=PANEL, fg=OK_FG,
+                 font=(FONT[0], 12, "bold")).pack(anchor="w")
+        n = len(ok)
+        msg = (self.t("1 document traduit : {name}", name=os.path.basename(ok[0].translation)) if n == 1
+               else self.t("{n} documents traduits.", n=n))
+        flagged = sum(d.flagged for d in ok)
+        if flagged:
+            msg += "\n" + self.t("{k} passage(s) à relire, détaillés dans le rapport.", k=flagged)
+        bad = sum(1 for d in docs if d.tag == "error")
+        if bad:
+            msg += "\n" + self.t("{n} document(s) en erreur (voir le journal).", n=bad)
+        tk.Label(box, text=msg, bg=PANEL, fg=INK, font=FONT, justify="left", wraplength=420).pack(anchor="w", pady=(6, 14))
+        row = tk.Frame(box, bg=PANEL)
+        row.pack(fill="x")
+        folders = list(dict.fromkeys(d.out_dir for d in ok if d.out_dir))
+
+        def open_folder():
+            for f in folders[:3]:
+                _open_path(f)
+            w.destroy()
+        btn = self._button(row, self.t("Ouvrir le dossier"), open_folder, primary=True)
+        btn.pack(side="left")
+        if n == 1:
+            self._button(row, self.t("Ouvrir la traduction"),
+                         lambda: (_open_path(ok[0].translation), w.destroy())).pack(side="left", padx=8)
+        self._button(row, self.t("Fermer"), w.destroy).pack(side="right")
+        w.bind("<Escape>", lambda e: w.destroy())
+        w.bind("<Return>", lambda e: open_folder())
+        w.update_idletasks()
+        x = self.winfo_rootx() + (self.winfo_width() - w.winfo_width()) // 2
+        y = self.winfo_rooty() + (self.winfo_height() - w.winfo_height()) // 3
+        w.geometry(f"+{max(0, x)}+{max(0, y)}")
+        w.lift()
+        w.focus_force()
+        btn.focus_set()
 
     # ------------------------------------------------------------------ traduction
     def _start_or_stop(self):
@@ -994,6 +1073,10 @@ class App(tk.Tk):
         if not self._engine_ready(needed):
             return
         self.cancel_flag = False
+        self.run_docs = todo
+        for d in todo:
+            d.state, d.tag = ("En attente", {}), "ready"
+            self._update_row(d)
         self._busy(True)
         out_choice = self.out_dir_choice
         bil, hl, focr = self.bilingual.get(), self.highlight.get(), self.force_ocr.get()
@@ -1120,7 +1203,11 @@ class App(tk.Tk):
                     self.status.config(text=self.t("Terminé : {n} document(s) traduit(s). "
                                                    "Choisissez un document pour ouvrir sa traduction.", n=done))
                     self._on_select()
+                    self._done_dialog(getattr(self, "run_docs", []))
+                elif kind == "dl":
+                    self._show_download(*data)
                 elif kind == "install_done":
+                    models.PROGRESS_HOOK = None
                     self.installing = False
                     self.progress.stop()
                     self.progress.config(mode="determinate", value=0)

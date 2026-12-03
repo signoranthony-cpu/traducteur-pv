@@ -187,4 +187,18 @@ NL = {
     "OCR précis (scans difficiles) : installé": "Nauwkeurige OCR (moeilijke scans): geïnstalleerd",
     "OCR précis (scans difficiles) : non installé": "Nauwkeurige OCR (moeilijke scans): niet geïnstalleerd",
     "Installer": "Installeren",
+    # téléchargement, fin de traduction
+    "modèles": "modellen",
+    "modèle français → néerlandais": "model Frans → Nederlands",
+    "modèle néerlandais → français": "model Nederlands → Frans",
+    "OCR précis": "nauwkeurige OCR",
+    "Téléchargement — {what} : {done} Mo sur {total} Mo ({pct} %) · reste {rest} Mo":
+        "Downloaden — {what}: {done} MB van {total} MB ({pct} %) · nog {rest} MB",
+    " · {speed} Mo/s · environ {eta}": " · {speed} MB/s · ongeveer {eta}",
+    "Téléchargement — {what} : {done} Mo reçus": "Downloaden — {what}: {done} MB ontvangen",
+    "Traduction terminée": "Vertaling klaar",
+    "1 document traduit : {name}": "1 document vertaald: {name}",
+    "{n} documents traduits.": "{n} documenten vertaald.",
+    "{n} document(s) en erreur (voir le journal).": "{n} document(en) met fout (zie logboek).",
+    "En attente": "Wachtend",
 }

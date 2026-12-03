@@ -120,6 +120,7 @@ def install_ocr_ext(log=None, allow_download=True):
         return False
     else:
         os.makedirs(DL_DIR, exist_ok=True)
+        _set_label("OCR précis")
         sha = _expected_sha(log)
         z = None
         for label, url in _ocr_ext_sources():
@@ -181,28 +182,65 @@ def _log(msg, log):
     (log or print)(msg)
 
 
+# Suivi chiffré des téléchargements pour l'interface : PROGRESS_HOOK(libellé, octets reçus,
+# taille totale ou 0) ; libellé = ce qui est en cours (« modèle néerlandais → français »…).
+PROGRESS_HOOK = None
+_label = ""
+
+
+def _set_label(text):
+    global _label
+    _label = text
+
+
+def _progress(done, total):
+    if PROGRESS_HOOK:
+        try:
+            PROGRESS_HOOK(_label, done, total)
+        except Exception:  # noqa: BLE001
+            pass
+
+
 # --------------------------------------------------------------------------
 # Téléchargement
 # --------------------------------------------------------------------------
 def _download_powershell(url, dest, log, min_size=1):
-    """PowerShell gère le proxy de l'entreprise avec l'authentification Windows."""
+    """PowerShell gère le proxy de l'entreprise avec l'authentification Windows. Copie par blocs
+    pour pouvoir afficher la progression (octets reçus / taille totale)."""
     if os.name != "nt":
         return False
+    q = lambda x: x.replace(chr(39), chr(39) * 2)  # noqa: E731
     ps = (
-        "$ProgressPreference='SilentlyContinue';"
+        "$ErrorActionPreference='Stop';"
         "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;"
         "$p=[Net.WebRequest]::GetSystemWebProxy();$p.Credentials=[Net.CredentialCache]::DefaultNetworkCredentials;"
-        "[Net.WebRequest]::DefaultWebProxy=$p;"
-        f"Invoke-WebRequest -UseBasicParsing -Uri '{url}' -OutFile '{dest.replace(chr(39), chr(39) * 2)}'"
+        f"$r=[Net.WebRequest]::Create('{q(url)}');$r.Proxy=$p;$r.Timeout=60000;$r.ReadWriteTimeout=120000;"
+        "$resp=$r.GetResponse();[Console]::Out.WriteLine('TOTAL '+$resp.ContentLength);"
+        f"$in=$resp.GetResponseStream();$out=[IO.File]::Create('{q(dest)}');"
+        "$buf=New-Object byte[] 1048576;$done=0;$sw=[Diagnostics.Stopwatch]::StartNew();"
+        "try{while(($n=$in.Read($buf,0,$buf.Length)) -gt 0){$out.Write($buf,0,$n);$done+=$n;"
+        "if($sw.ElapsedMilliseconds -gt 400){[Console]::Out.WriteLine('DONE '+$done);$sw.Restart()}}}"
+        "finally{$out.Close();$in.Close();$resp.Close()};[Console]::Out.WriteLine('DONE '+$done)"
     )
-    _log("  téléchargement via PowerShell (proxy Windows) : peut prendre quelques minutes…", log)
+    _log("  téléchargement via PowerShell (proxy Windows)…", log)
     try:
-        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps],
-                           capture_output=True, text=True, timeout=3600,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        if r.returncode == 0 and os.path.exists(dest) and os.path.getsize(dest) >= min_size:
+        proc = subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        total = 0
+        for line in proc.stdout:
+            parts = line.split()
+            if len(parts) == 2 and parts[1].lstrip("-").isdigit():
+                if parts[0] == "TOTAL":
+                    total = max(0, int(parts[1]))
+                    _progress(0, total)
+                elif parts[0] == "DONE":
+                    _progress(int(parts[1]), total)
+        err = proc.stderr.read()
+        proc.wait(timeout=60)
+        if proc.returncode == 0 and os.path.exists(dest) and os.path.getsize(dest) >= min_size:
             return True
-        _log("  échec PowerShell : " + (r.stderr or r.stdout).strip()[:300], log)
+        _log("  échec PowerShell : " + err.strip()[:300], log)
     except Exception as e:  # noqa: BLE001
         _log(f"  échec PowerShell : {e}", log)
     return False
@@ -213,16 +251,21 @@ def _download_python(url, dest, log, min_size=1_000_000):
     try:
         with urllib.request.urlopen(url, timeout=60) as r, open(dest, "wb") as f:
             total = int(r.headers.get("Content-Length") or 0)
-            done, last = 0, 0
+            done, last, last_log = 0, 0, 0
+            _progress(0, total)
             while True:
                 buf = r.read(1 << 20)
                 if not buf:
                     break
                 f.write(buf)
                 done += len(buf)
-                if total and time.time() - last > 2:
-                    _log(f"  {done / total:.0%} de {total / 1e6:.0f} Mo", log)
+                if time.time() - last > 0.4:
+                    _progress(done, total)
                     last = time.time()
+                if total and time.time() - last_log > 5:
+                    _log(f"  {done / total:.0%} de {total / 1e6:.0f} Mo", log)
+                    last_log = time.time()
+            _progress(done, total)
         return os.path.getsize(dest) >= min_size
     except Exception as e:  # noqa: BLE001
         _log(f"  échec : {e}", log)
@@ -395,6 +438,7 @@ def install(pairs=PAIRS, log=None, allow_download=True, ocr=True):
         if is_installed(pair):
             _log("  déjà installé.", log)
             continue
+        _set_label({"fr-nl": "modèle français → néerlandais", "nl-fr": "modèle néerlandais → français"}[pair])
         z = get_zip(pair, log, allow_download)
         if not z:
             ok = False
@@ -410,6 +454,7 @@ def install(pairs=PAIRS, log=None, allow_download=True, ocr=True):
             if is_ct2_zip(z):
                 install_ct2_zip(pair, z, log)
             else:
+                _log("  conversion du modèle (une à deux minutes)…", log)
                 convert_zip(pair, z, log)
             smoke_test(pair, log)
             _log("  OK.", log)
