@@ -1,1 +1,12 @@
-{}
+{
+  "fr-nl": {
+    "fichier": "fr-nl.zip",
+    "sha256": "305778ce2b150c7813b44f3eab3e8496e0eece278cf2c55de00d3422264eeae9",
+    "taille": 69299399
+  },
+  "nl-fr": {
+    "fichier": "nl-fr.zip",
+    "sha256": "07311c0edd183b1fb930574c0c4a963866803b4c1543f76366970b73513b1aa3",
+    "taille": 69448919
+  }
+}

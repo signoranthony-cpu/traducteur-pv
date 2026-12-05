@@ -1,5 +1,9 @@
 # Historique
 
+## 0.21.3
+- Modèles de traduction disponibles sur le miroir (déjà convertis, contrôlés par empreinte
+  SHA-256) : premier démarrage plus rapide, sans étape de conversion.
+
 ## 0.21.2
 - Extension OCR précis construite de façon reproductible : même fichier, même empreinte d'une
   version à l'autre tant que ses bibliothèques ne changent pas (copie sur le miroir durable).
