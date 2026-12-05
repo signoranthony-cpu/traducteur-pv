@@ -1,5 +1,8 @@
 # Historique
 
+## 0.21.4
+- Premier démarrage : modèles et OCR précis téléchargés en priorité depuis le miroir.
+
 ## 0.21.3
 - Modèles de traduction disponibles sur le miroir (déjà convertis, contrôlés par empreinte
   SHA-256) : premier démarrage plus rapide, sans étape de conversion.
