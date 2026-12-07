@@ -87,7 +87,7 @@ produits).
 - **Onglet « Texte »** : traduction de texte libre (copier-coller), comme un traducteur en ligne.
 - **Dossiers mixtes / documents bilingues** : les pages, colonnes et passages déjà dans la
   langue cible sont laissés tels quels.
-- **Terminologie belge** : mémoire de traduction (intitulés de formulaires de police, état
+- **Terminologie belge (en cours d'amélioration)** : mémoire de traduction (intitulés de formulaires de police, état
   civil, grades, juridictions, infractions, terminologie du nouveau Code pénal reprise des
   textes officiels publiés dans les deux langues), corrections NL → BE, noms propres protégés.
 - **Contrôles** : nombres et dates, jours de la semaine, négations, omissions, répétitions —
